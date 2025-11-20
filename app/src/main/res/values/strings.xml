@@ -1,3 +1,85 @@
 <resources>
-    <string name="app_name">Diabeto</string>
+    <string name="app_name" translatable="false">Diabeto</string>
+    <string name="BotonConoceBeto">Conoce a Beto</string>
+    <string name="BotonCreditos">Creditos</string>
+    <string name="TituloCreditos">CREDITOS</string>
+    <string name="TituloDesarrolladores">Desarrolladores</string>
+    <string name="NombreJulianDEV" translatable="false">Julián Cuadros</string>
+    <string name="NombreDayannaDEV" translatable="false">Dayanna Varón</string>
+    <string name="NombreRodolfoDEV" translatable="false">Rodolfo Gilart</string>
+    <string name="NombreCatalinaDEV" translatable="false">Catalina Riveros</string>
+
+    <string name="TituloAsociados">Asociados</string>
+    <string name="NombreFabiolaTEC" translatable="false">Fabiola Márquez</string>
+    <string name="NombreMatiasTEC" translatable="false">Matías Torrico</string>
+    <string name="NombreMariaTEC" translatable="false">María Mansilla</string>
+    <string name="NombreNataliaTEC" translatable="false">Natalia Kooper</string>
+    <string name="NombreRodigoTEC" translatable="false">Rodrigo Gaytán</string>
+    <string name="NombreDanielTEC" translatable="false">Daniel </string>
+    <string name="NombreDavidTEC" translatable="false">David Parra</string>
+    <string name="NombreodrigoTEC" translatable="false">Rodrigo Gaytán</string>
+    <string name="NombrRodrigoTEC" translatable="false">Rodrigo Gaytán</string>
+    <string name="NombeRodrigoTEC" translatable="false">Rodrigo Gaytán</string>
+
+    <string name="TituloConsultores">Consultores</string>
+    <string name="NombreAlyssaFL" translatable="false">Alyssa Guzman</string>
+    <string name="NombreAdrianaFL" translatable="false">Adriana Lopez</string>
+    <string name="NombreAnnaFL" translatable="false">Anna Adams</string>
+    <string name="NombreLeeFL" translatable="false">Lee Ramos</string>
+
+    <string name="TituloTutores">Tutores</string>
+    <string name="NombreSergioCOL" translatable="false">Sergio Galvis</string>
+    <string name="NombreNancyTEC" translatable="false">Nancy Segura</string>
+    <string name="NombreMariaFL" translatable="false">María Mecias</string>
+
+    <string name="TextoIntroduccion">¡Hola! Soy Beto el riñon🩷 Tengo diabetes tipo 1 y necesito aprender a cuidarme. ¿Me acompañas para aprender juntos y mantener mis riñoncitos felices?</string>
+    <string name="BotonMiniJuegos">Minijuegos</string>
+
+
+    <string name="BotonHospital">HOSPITAL</string>
+
+    <string name="BotonControlPresion">Controla la presión</string>
+    <string name="TituloControlPresion">JUEGO DE CONTROLAR LA PRESIÓN</string>
+    <string name="TextoControlaPresion">La presión arterial es la fuerza con la que la sangre viaja por tu cuerpo 💓 Se mide asi: 80 - 120: ¡Esta perfecta! +120: ¡Cuidado tienes la presion muy alta! -80: ¡Cuidado tienes la presion muy baja! Cuando la presión sube mucho, el corazón trabaja extra y los riñones se cansan. ¡Ayúdame a mantenerla en el nivel correcto!</string>
+    <string name="BotonTomarPresion">TOMAR PRESIÓN</string>
+    <string name="BotonInflar">INFLAR</string>
+    <string name="TextoPresionMuyAlta">❌ ¡Uy! Esta presión está muy alta 🫣 Cuando llega tan arriba, mis riñones se lastiman y me siento en peligro. Necesito que la mantengamos más bajita para estar seguro. ¡Intenta otra vez, yo confío en ti! 💕</string>
+    <string name="TextoPresionAlta">⚠️ ¡Buen intento! La presión está un poquito alta y necesito que lo intentemos otra vez. Cuando sube demasiado, me canso y me esfuerzo de más.¡Tú puedes! Intenta dejarla un poquito más bajita 💪</string>
+    <string name="TextoPresionBuena">✅ ¡Excelente trabajo! Mi presión está en un nivel saludable y mis riñones pueden descansar tranquilos 💓. Cuando la presión está bien, la sangre circula mejor y no me lastimo.¡Gracias por cuidarme! 🩷</string>
+    <string name="BotonIntentaloNuevamente">INTENTALO DE NUEVO</string>
+    <string name="BotonInicio">INICIO</string>
+
+    <string name="BotonGlucosa">Chequea la glucosa</string>
+    <string name="TituloChequeoGlucosa">JUEGO DE CHEQUEAR LA GLUCOSA</string>
+    <string name="TextoChequeoGlucosa">La glucosa es el “azúcar” que le da energía a mi cuerpo 🚀 Pero si sube demasiado y no entra en las células, se queda en la sangre y puede dañar mis riñones poco a poco. Por eso debo medirla para saber si estoy en un nivel saludable. ¡Ayúdame a revisarla correctamente!</string>
+    <string name="BotonUsarGlucometro">USAR GLUCÓMETRO</string>
+    <string name="TextoRecuerdaGlucosa">Recuerda:✅ Normal: 70–140 mg/dL⚠️ Pre-alta : 141–180 mg/dL❌ Alta : 181+ mg/dL</string>
+    <string name="BotonVerResultados">VER RESULTADOS</string>
+    <string name="TextoGlucosaMuyAlta">❌ ¡Uy! Está muy alta 😟Cuando la glucosa sube mucho, se queda en la sangre y daña mis órganos.Necesito cuidarme para proteger mis riñones. ¡Ayúdame otra vez!</string>
+    <string name="TextoGlucosaAlta">⚠️ ¡Casi!Mi glucosa está un poco alta, debo cuidarme.Si sube más, puedo lastimar mis riñones. ¡Intentemos otra vez!</string>
+    <string name="TextoGlucosaBuena">✅ ¡Perfecto!Mi glucosa está en un nivel saludable y mis riñones están contentos 💕Cuando el azúcar está controlada, no se daña el riñón.</string>
+
+
+    <string name="BotonRestaurante">RESTAURANTE</string>
+
+    <string name="TituloPlatoSaludable">EL PLATO SALUDABLE</string>
+    <string name="TextoPlatoSaludable">La comida es mi combustible 🍏Si elijo alimentos saludables, mis riñones trabajan sin cansarse.Las frutas con fibra, las verduras y las proteínas ligeras me ayudan.Evitar azúcar, frituras y sal protege mi salud.¡Arma un plato que me cuide por dentro!</string>
+    <string name="BotonACOMER">A COMER</string>
+    <string name="SubTituloSeleccionaAlimentos">Selecciona los alimentos saludables</string>
+    <string name="TextoMalAlimentado">❗ ¡Ups! Este plato puede hacerme daño 😟Algunos alimentos no son recomendados para mis riñoncitos.Inténtalo de nuevo eligiendo frutas con fibra, verduras y proteínas suaves 💚</string>
+    <string name="TextoAlimentoRegular">👍 ¡Vas muy bien!Solo hay algunos alimentos que no son los mejores para mí.Revisa los que tienen mucha azúcar, grasa o sal y vuelve a intentarlo.</string>
+    <string name="TextoBienAlimentado">✅ ¡Felicidades!Elegiste alimentos saludables y balanceados 🌿Esto ayuda a cuidar mis riñones, controlar el azúcar y sentirme con energía.</string>
+
+
+    <string name="BotonParque">PARQUE</string>
+    <string name="TituloDeporte">MUÉVETE CON BETO</string>
+    <string name="TextoDeporte">¡Mover el cuerpo ayuda a que mis riñoncitos estén fuertes y felices! 🏃‍♂️✨El ejercicio mejora la circulación, baja el azúcar y ayuda a controlar la presión.No necesitas correr mucho: caminar, bailar o jugar también cuentan.¿Listo para activarte conmigo?</string>
+    <string name="BotonVamosJugar">VAMOS A JUGAR</string>
+    <string name="TextoMarcaGol">Pica el botón para hacer más anotaciones, llega a más de 30.</string>
+    <string name="BotonAnotaGol">ANOTA GOL</string>
+    <string name="TextoMuyPocosGoles">❌ ¡Uy! Esta vez no alcanzamos. Necesito moverme más para estar saludable.¡Intentemos otra vez!</string>
+    <string name="TextoBuenosGoles">✅ ¡Buen trabajo!Hicimos ejercicio y me ayudaste a estar más fuerte.¡Vamos por otro!</string>
+    <string name="TextoMuyBuenosGoles">⭐ ¡Increíble! ¡Moviste muchísimo tu cuerpo y me hiciste muy feliz! ¡Así cuidas mis riñones!</string>
+
+
 </resources>
