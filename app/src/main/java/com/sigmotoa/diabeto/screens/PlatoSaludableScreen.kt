@@ -31,82 +31,92 @@ fun PlatoSaludableScreen(navController: NavHostController) {
     var finalizado by remember { mutableStateOf(false) }
 
     if (!finalizado) {
-        LazyColumn(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(16.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            item {
-                Image(
-                    painter = painterResource(id = R.drawable.ic_beto_plato_background),
-                    contentDescription = "Beto Comida",
-                    modifier = Modifier
-                        .size(100.dp)
-                        .clip(RoundedCornerShape(16.dp)),
-                    contentScale = ContentScale.Crop
-                )
-                Spacer(modifier = Modifier.height(16.dp))
-                Text(
-                    text = strings.getString(AppStrings.PLATO_TITULO),
-                    style = MaterialTheme.typography.headlineMedium
-                )
-                Spacer(modifier = Modifier.height(8.dp))
-                Text(
-                    text = strings.getString(AppStrings.PLATO_SUBTITULO),
-                    style = MaterialTheme.typography.bodyMedium
-                )
-                Spacer(modifier = Modifier.height(16.dp))
-            }
+        Box(modifier = Modifier.fillMaxSize()) {
+            Image(
+                painter = painterResource(id = R.drawable.ic_beto_plato),
+                contentDescription = "Fondo",
+                modifier = Modifier.fillMaxSize(),
+                contentScale = ContentScale.Crop,
+                alpha = 0.15f
+            )
 
-            items(alimentos) { alimento ->
-                val seleccionado = seleccionados.contains(alimento.id)
-
-                Button(
-                    onClick = {
-                        if (seleccionado) {
-                            seleccionados = seleccionados - alimento.id
-                            if (!alimento.esSaludable) {
-                                erroresContador--
-                            }
-                        } else {
-                            seleccionados = seleccionados + alimento.id
-                            if (!alimento.esSaludable) {
-                                erroresContador++
-                            }
-                        }
-                    },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(8.dp),
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = if (seleccionado) {
-                            MaterialTheme.colorScheme.primary
-                        } else {
-                            MaterialTheme.colorScheme.secondary
-                        }
+            LazyColumn(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(16.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                item {
+                    Image(
+                        painter = painterResource(id = R.drawable.ic_beto_plato),
+                        contentDescription = "Beto Comida",
+                        modifier = Modifier
+                            .size(100.dp)
+                            .clip(RoundedCornerShape(16.dp)),
+                        contentScale = ContentScale.Crop
                     )
-                ) {
-                    Icon(
-                        painter = painterResource(id = alimento.imagenResId),
-                        contentDescription = alimento.nombre,
-                        modifier = Modifier.size(32.dp),
-                        tint = MaterialTheme.colorScheme.onPrimary
+                    Spacer(modifier = Modifier.height(16.dp))
+                    Text(
+                        text = strings.getString(AppStrings.PLATO_TITULO),
+                        style = MaterialTheme.typography.headlineMedium
                     )
-                    Spacer(modifier = Modifier.width(8.dp))
-                    Text(alimento.nombre)
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Text(
+                        text = strings.getString(AppStrings.PLATO_SUBTITULO),
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+                    Spacer(modifier = Modifier.height(16.dp))
                 }
-            }
 
-            item {
-                Spacer(modifier = Modifier.height(16.dp))
-                Button(
-                    onClick = {
-                        finalizado = true
-                        navController.navigate("resultado_plato/$erroresContador")
+                items(alimentos) { alimento ->
+                    val seleccionado = seleccionados.contains(alimento.id)
+
+                    Button(
+                        onClick = {
+                            if (seleccionado) {
+                                seleccionados = seleccionados - alimento.id
+                                if (!alimento.esSaludable) {
+                                    erroresContador--
+                                }
+                            } else {
+                                seleccionados = seleccionados + alimento.id
+                                if (!alimento.esSaludable) {
+                                    erroresContador++
+                                }
+                            }
+                        },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(8.dp),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = if (seleccionado) {
+                                MaterialTheme.colorScheme.primary
+                            } else {
+                                MaterialTheme.colorScheme.secondary
+                            }
+                        )
+                    ) {
+                        Icon(
+                            painter = painterResource(id = alimento.imagenResId),
+                            contentDescription = alimento.nombre,
+                            modifier = Modifier.size(32.dp),
+                            tint = MaterialTheme.colorScheme.onPrimary
+                        )
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(alimento.nombre)
                     }
-                ) {
-                    Text(strings.getString(AppStrings.PLATO_REVISAR))
+                }
+
+                item {
+                    Spacer(modifier = Modifier.height(16.dp))
+                    Button(
+                        onClick = {
+                            finalizado = true
+                            navController.navigate("resultado_plato/$erroresContador")
+                        }
+                    ) {
+                        Text(strings.getString(AppStrings.PLATO_REVISAR))
+                    }
                 }
             }
         }

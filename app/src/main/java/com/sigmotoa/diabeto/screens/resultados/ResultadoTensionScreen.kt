@@ -25,46 +25,56 @@ fun ResultadoTensionScreen(navController: NavHostController, resultado: String) 
     val context = LocalContext.current
     val strings = StringProvider(context)
     val mensaje = when (resultado) {
-        "elvado" -> strings.getString(AppStrings.TENSION_RESULTADOS_ALTO)
-        "alto" -> strings.getString(AppStrings.TENSION_RESULTADOS_BAJO)
+        "Muy Alta" -> strings.getString(AppStrings.TENSION_RESULTADOS_MUYALTA)
+        "Alta" -> strings.getString(AppStrings.TENSION_RESULTADOS_ALTO)
         else -> strings.getString(AppStrings.TENSION_RESULTADOS_PERFECTO)
     }
 
     val imagen = when (resultado) {
-        "elevado" -> R.drawable.ic_resultado_tension_alto_background
-        "alto" -> R.drawable.ic_resultado_tension_muy_alto_background
-        else -> R.drawable.ic_resultado_tension_normal_background
+        "Muy elevada" -> R.drawable.ic_resultado_tension_superalta
+        "Alta" -> R.drawable.ic_resultado_tension_alto
+        else -> R.drawable.ic_resultado_tension_bien
     }
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(16.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
-    ) {
+    Box(modifier = Modifier.fillMaxSize()) {
         Image(
             painter = painterResource(id = imagen),
-            contentDescription = "Resultado",
+            contentDescription = "Fondo",
+            modifier = Modifier.fillMaxSize(),
+            contentScale = ContentScale.Crop,
+            alpha = 0.15f
+        )
+
+        Column(
             modifier = Modifier
-                .size(150.dp)
-                .clip(RoundedCornerShape(16.dp)),
-            contentScale = ContentScale.Crop
-        )
-        Spacer(modifier = Modifier.height(24.dp))
-        Text(
-            text = mensaje,
-            style = MaterialTheme.typography.headlineMedium,
-            textAlign = TextAlign.Center
-        )
-        Spacer(modifier = Modifier.height(32.dp))
-        Button(onClick = { navController.navigate("menu") }) {
-            Text(strings.getString(AppStrings.BOTON_INICIO))
-        }
-        Spacer(modifier = Modifier.height(8.dp))
-        TextButton(onClick = { navController.navigate("tension") }) {
-            Text(strings.getString(AppStrings.BOTON_INTENTAR))
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                .padding(16.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center
+        ) {
+            Image(
+                painter = painterResource(id = imagen),
+                contentDescription = "Resultado",
+                modifier = Modifier
+                    .size(150.dp)
+                    .clip(RoundedCornerShape(16.dp)),
+                contentScale = ContentScale.Crop
+            )
+            Spacer(modifier = Modifier.height(24.dp))
+            Text(
+                text = mensaje,
+                style = MaterialTheme.typography.headlineMedium,
+                textAlign = TextAlign.Center
+            )
+            Spacer(modifier = Modifier.height(32.dp))
+            Button(onClick = { navController.navigate("menu") }) {
+                Text(strings.getString(AppStrings.BOTON_INICIO))
+            }
+            Spacer(modifier = Modifier.height(8.dp))
+            TextButton(onClick = { navController.navigate("tension") }) {
+                Text(strings.getString(AppStrings.BOTON_INTENTAR))
+            }
         }
     }
 }

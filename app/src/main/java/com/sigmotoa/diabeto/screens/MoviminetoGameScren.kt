@@ -42,74 +42,84 @@ fun MovimientoGameScreen(navController: NavHostController) {
         }
     }
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(16.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.SpaceBetween
-    ) {
-        Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.TopEnd) {
-            Text("$timeRemaining s", style = MaterialTheme.typography.headlineSmall)
-        }
+    Box(modifier = Modifier.fillMaxSize()) {
+        Image(
+            painter = painterResource(id = R.drawable.ic_beto_movimiento),
+            contentDescription = "Fondo",
+            modifier = Modifier.fillMaxSize(),
+            contentScale = ContentScale.Crop,
+            alpha = 0.15f
+        )
 
         Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(16.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
-            modifier = Modifier.weight(1f),
-            verticalArrangement = Arrangement.Center
+            verticalArrangement = Arrangement.SpaceBetween
         ) {
-            Image(
-                painter = painterResource(id = R.drawable.ic_beto_movimiento_background),
-                contentDescription = "Beto Movimiento",
-                modifier = Modifier
-                    .size(120.dp)
-                    .clip(RoundedCornerShape(16.dp)),
-                contentScale = ContentScale.Crop
-            )
+            Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.TopEnd) {
+                Text("$timeRemaining s", style = MaterialTheme.typography.headlineSmall)
+            }
 
-            Spacer(modifier = Modifier.height(24.dp))
-
-            Text(
-                text = strings.getString(AppStrings.MOVIMIENTO_TITULO),
-                style = MaterialTheme.typography.headlineMedium,
-                textAlign = TextAlign.Center
-            )
-
-            Spacer(modifier = Modifier.height(16.dp))
-
-            Text(
-                text = strings.getString(AppStrings.MOVIMIENTO_INSTRUCCION),
-                style = MaterialTheme.typography.bodyMedium,
-                textAlign = TextAlign.Center
-            )
-
-            Spacer(modifier = Modifier.height(16.dp))
-
-            Text(
-                text = "Goles: $goles",
-                style = MaterialTheme.typography.displaySmall
-            )
-
-            Spacer(modifier = Modifier.height(32.dp))
-
-            Button(
-                onClick = { if (gameActive) goles++ },
-                enabled = gameActive,
-                modifier = Modifier.size(120.dp)
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.Center
             ) {
-                Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Icon(
-                        painter = painterResource(id = R.drawable.ic_parque_background),
-                        contentDescription = "Gol",
-                        modifier = Modifier.size(40.dp)
-                    )
-                    Text("GOL")
+                Image(
+                    painter = painterResource(id = R.drawable.ic_beto_movimiento),
+                    contentDescription = "Beto Movimiento",
+                    modifier = Modifier
+                        .size(120.dp)
+                        .clip(RoundedCornerShape(16.dp)),
+                    contentScale = ContentScale.Crop
+                )
+
+                Spacer(modifier = Modifier.height(24.dp))
+
+                Text(
+                    text = strings.getString(AppStrings.MOVIMIENTO_TITULO),
+                    style = MaterialTheme.typography.headlineMedium,
+                    textAlign = TextAlign.Center
+                )
+
+                Spacer(modifier = Modifier.height(16.dp))
+
+                Text(
+                    text = strings.getString(AppStrings.MOVIMIENTO_INSTRUCCION),
+                    style = MaterialTheme.typography.bodyMedium,
+                    textAlign = TextAlign.Center
+                )
+
+                Spacer(modifier = Modifier.height(16.dp))
+
+                Text(
+                    text = "Goles: $goles",
+                    style = MaterialTheme.typography.displaySmall
+                )
+
+                Spacer(modifier = Modifier.height(32.dp))
+
+                Button(
+                    onClick = { if (gameActive) goles++ },
+                    enabled = gameActive,
+                    modifier = Modifier.size(120.dp)
+                ) {
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Icon(
+                            painter = painterResource(id = R.drawable.ic_parque),
+                            contentDescription = "Gol",
+                            modifier = Modifier.size(40.dp)
+                        )
+                        Text("GOL")
+                    }
                 }
             }
-        }
 
-        Button(onClick = { navController.popBackStack() }) {
-            Text("Salir")
+            Button(onClick = { navController.popBackStack() }) {
+                Text("Salir")
+            }
         }
     }
 }

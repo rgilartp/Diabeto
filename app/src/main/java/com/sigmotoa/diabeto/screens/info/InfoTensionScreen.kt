@@ -25,49 +25,59 @@ fun InfoTensionScreen(navController: NavHostController) {
     val context = LocalContext.current
     val strings = StringProvider(context)
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(16.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
-    ) {
+    Box(modifier = Modifier.fillMaxSize()) {
         Image(
-            painter = painterResource(id = R.drawable.ic_beto_tension_background),
-            contentDescription = "Beto Tensión",
+            painter = painterResource(id = R.drawable.ic_beto_tension),
+            contentDescription = "Fondo",
+            modifier = Modifier.fillMaxSize(),
+            contentScale = ContentScale.Crop,
+            alpha = 0.2f
+        )
+
+        Column(
             modifier = Modifier
-                .size(150.dp)
-                .clip(RoundedCornerShape(16.dp)),
-            contentScale = ContentScale.Crop
-        )
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                .padding(16.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center
+        ) {
+            Image(
+                painter = painterResource(id = R.drawable.ic_beto_tension),
+                contentDescription = "Beto Tensión",
+                modifier = Modifier
+                    .size(150.dp)
+                    .clip(RoundedCornerShape(16.dp)),
+                contentScale = ContentScale.Crop
+            )
 
-        Spacer(modifier = Modifier.height(24.dp))
+            Spacer(modifier = Modifier.height(24.dp))
 
-        Text(
-            text = strings.getString(AppStrings.TENSION_TITULO),
-            style = MaterialTheme.typography.headlineMedium,
-            textAlign = TextAlign.Center
-        )
+            Text(
+                text = strings.getString(AppStrings.TENSION_TITULO),
+                style = MaterialTheme.typography.headlineMedium,
+                textAlign = TextAlign.Center
+            )
 
-        Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(16.dp))
 
-        Text(
-            text = strings.getString(AppStrings.TENSION_INFO),
-            style = MaterialTheme.typography.bodyLarge,
-            textAlign = TextAlign.Center
-        )
+            Text(
+                text = strings.getString(AppStrings.TENSION_INFO),
+                style = MaterialTheme.typography.bodyLarge,
+                textAlign = TextAlign.Center
+            )
 
-        Spacer(modifier = Modifier.height(32.dp))
+            Spacer(modifier = Modifier.height(32.dp))
 
-        Button(onClick = { navController.navigate("tension") }) {
-            Text("¡Vamos a medir!")
-        }
+            Button(onClick = { navController.navigate("tension") }) {
+                Text("¡Vamos a medir!")
+            }
 
-        Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(8.dp))
 
-        TextButton(onClick = { navController.popBackStack() }) {
-            Text("Volver")
+            TextButton(onClick = { navController.popBackStack() }) {
+                Text("Volver")
+            }
         }
     }
 }

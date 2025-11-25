@@ -22,76 +22,86 @@ fun MenuScreen(navController: NavHostController) {
     val context = LocalContext.current
     val strings = StringProvider(context)
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(16.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
-    ) {
+    Box(modifier = Modifier.fillMaxSize()) {
         Image(
-            painter = painterResource(id = R.drawable.ic_beto_menu_background),
-            contentDescription = "Beto",
+            painter = painterResource(id = R.drawable.ic_beto_menu),
+            contentDescription = "Fondo",
+            modifier = Modifier.fillMaxSize(),
+            contentScale = ContentScale.Crop,
+            alpha = 0.2f
+        )
+
+        Column(
             modifier = Modifier
-                .size(150.dp)
-                .clip(RoundedCornerShape(16.dp)),
-            contentScale = ContentScale.Crop
-        )
-
-        Spacer(modifier = Modifier.height(16.dp))
-
-        Text(
-            text = strings.getString(AppStrings.MENU_TITULO),
-            style = MaterialTheme.typography.headlineLarge
-        )
-
-        Spacer(modifier = Modifier.height(8.dp))
-
-        Text(text = "¿A dónde quieres ir?")
-
-        Spacer(modifier = Modifier.height(32.dp))
-
-        Button(
-            onClick = { navController.navigate("info_tension") },
-            modifier = Modifier.fillMaxWidth().height(60.dp)
+                .fillMaxSize()
+                .padding(16.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center
         ) {
-            Icon(
-                painter = painterResource(id = R.drawable.ic_hospital_background),
-                contentDescription = "Hospital",
-                modifier = Modifier.size(24.dp)
+            Image(
+                painter = painterResource(id = R.drawable.ic_beto_menu),
+                contentDescription = "Beto",
+                modifier = Modifier
+                    .size(150.dp)
+                    .clip(RoundedCornerShape(16.dp)),
+                contentScale = ContentScale.Crop
             )
-            Spacer(modifier = Modifier.width(8.dp))
-            Text(strings.getString(AppStrings.MENU_HOSPITAL))
-        }
 
-        Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(16.dp))
 
-        Button(
-            onClick = { navController.navigate("info_movimiento") },
-            modifier = Modifier.fillMaxWidth().height(60.dp)
-        ) {
-            Icon(
-                painter = painterResource(id = R.drawable.ic_parque_background),
-                contentDescription = "Parque",
-                modifier = Modifier.size(24.dp)
+            Text(
+                text = strings.getString(AppStrings.MENU_TITULO),
+                style = MaterialTheme.typography.headlineLarge
             )
-            Spacer(modifier = Modifier.width(8.dp))
-            Text(strings.getString(AppStrings.MENU_PARQUE))
-        }
 
-        Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(8.dp))
 
-        Button(
-            onClick = { navController.navigate("info_plato") },
-            modifier = Modifier.fillMaxWidth().height(60.dp)
-        ) {
-            Icon(
-                painter = painterResource(id = R.drawable.ic_restaurante_background),
-                contentDescription = "Restaurante",
-                modifier = Modifier.size(24.dp)
-            )
-            Spacer(modifier = Modifier.width(8.dp))
-            Text(strings.getString(AppStrings.MENU_RESTAURANTE))
+            Text(text = "¿A dónde quieres ir?")
+
+            Spacer(modifier = Modifier.height(32.dp))
+
+            Button(
+                onClick = { navController.navigate("info_hospital") },
+                modifier = Modifier.fillMaxWidth().height(60.dp)
+            ) {
+                Image(
+                    painter = painterResource(id = R.drawable.ic_hospital),
+                    contentDescription = "Hospital",
+                    modifier = Modifier.size(24.dp)
+                )
+                Spacer(modifier = Modifier.width(8.dp))
+                Text(strings.getString(AppStrings.MENU_HOSPITAL))
+            }
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+            Button(
+                onClick = { navController.navigate("info_movimiento") },
+                modifier = Modifier.fillMaxWidth().height(60.dp)
+            ) {
+                Image(
+                    painter = painterResource(id = R.drawable.ic_parque),
+                    contentDescription = "Parque",
+                    modifier = Modifier.size(24.dp)
+                )
+                Spacer(modifier = Modifier.width(8.dp))
+                Text(strings.getString(AppStrings.MENU_PARQUE))
+            }
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+            Button(
+                onClick = { navController.navigate("info_plato") },
+                modifier = Modifier.fillMaxWidth().height(60.dp)
+            ) {
+                Image(
+                    painter = painterResource(id = R.drawable.ic_restaurante),
+                    contentDescription = "Restaurante",
+                    modifier = Modifier.size(24.dp)
+                )
+                Spacer(modifier = Modifier.width(8.dp))
+                Text(strings.getString(AppStrings.MENU_RESTAURANTE))
+            }
         }
     }
 }

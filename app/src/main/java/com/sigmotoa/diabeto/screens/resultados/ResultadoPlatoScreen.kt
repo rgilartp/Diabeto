@@ -31,42 +31,52 @@ fun ResultadoPlatoScreen(navController: NavHostController, errores: Int) {
     }
 
     val imagen = when {
-        errores > 3 -> R.drawable.ic_resultado_plato_mal_background
-        errores > 0 -> R.drawable.ic_resultado_plato_casi_background
-        else -> R.drawable.ic_resultado_plato_bien_background
+        errores > 3 -> R.drawable.ic_resultado_plato_mal
+        errores > 0 -> R.drawable.ic_resultado_plato_casi
+        else -> R.drawable.ic_resultado_plato_bien
     }
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(16.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
-    ) {
+    Box(modifier = Modifier.fillMaxSize()) {
         Image(
             painter = painterResource(id = imagen),
-            contentDescription = "Resultado",
+            contentDescription = "Fondo",
+            modifier = Modifier.fillMaxSize(),
+            contentScale = ContentScale.Crop,
+            alpha = 0.15f
+        )
+
+        Column(
             modifier = Modifier
-                .size(150.dp)
-                .clip(RoundedCornerShape(16.dp)),
-            contentScale = ContentScale.Crop
-        )
-        Spacer(modifier = Modifier.height(24.dp))
-        Text(
-            text = mensaje,
-            style = MaterialTheme.typography.headlineMedium,
-            textAlign = TextAlign.Center
-        )
-        Spacer(modifier = Modifier.height(16.dp))
-        Text("Errores: $errores")
-        Spacer(modifier = Modifier.height(32.dp))
-        Button(onClick = { navController.navigate("menu") }) {
-            Text(strings.getString(AppStrings.BOTON_INICIO))
-        }
-        Spacer(modifier = Modifier.height(8.dp))
-        TextButton(onClick = { navController.navigate("plato") }) {
-            Text(strings.getString(AppStrings.BOTON_INTENTAR))
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                .padding(16.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center
+        ) {
+            Image(
+                painter = painterResource(id = imagen),
+                contentDescription = "Resultado",
+                modifier = Modifier
+                    .size(150.dp)
+                    .clip(RoundedCornerShape(16.dp)),
+                contentScale = ContentScale.Crop
+            )
+            Spacer(modifier = Modifier.height(24.dp))
+            Text(
+                text = mensaje,
+                style = MaterialTheme.typography.headlineMedium,
+                textAlign = TextAlign.Center
+            )
+            Spacer(modifier = Modifier.height(16.dp))
+            Text("Errores: $errores")
+            Spacer(modifier = Modifier.height(32.dp))
+            Button(onClick = { navController.navigate("menu") }) {
+                Text(strings.getString(AppStrings.BOTON_INICIO))
+            }
+            Spacer(modifier = Modifier.height(8.dp))
+            TextButton(onClick = { navController.navigate("plato") }) {
+                Text(strings.getString(AppStrings.BOTON_INTENTAR))
+            }
         }
     }
 }

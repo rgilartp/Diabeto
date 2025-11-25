@@ -23,42 +23,64 @@ fun InfoScreen(navController: NavHostController) {
     val context = LocalContext.current
     val strings = StringProvider(context)
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(16.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
-    ) {
+    Box(modifier = Modifier.fillMaxSize()) {
         Image(
-            painter = painterResource(id = R.drawable.ic_beto_info_background),
-            contentDescription = "Beto",
+            painter = painterResource(id = R.drawable.ic_beto_info),
+            contentDescription = "Fondo",
+            modifier = Modifier.fillMaxSize(),
+            contentScale = ContentScale.Crop,
+            alpha = 0.2f
+        )
+
+        Column(
             modifier = Modifier
-                .size(200.dp)
-                .clip(RoundedCornerShape(16.dp)),
-            contentScale = ContentScale.Crop
-        )
+                .fillMaxSize()
+                .padding(16.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center
+        ) {
+            Image(
+                painter = painterResource(id = R.drawable.ic_beto_info),
+                contentDescription = "Beto",
+                modifier = Modifier
+                    .size(200.dp)
+                    .clip(RoundedCornerShape(16.dp)),
+                contentScale = ContentScale.Crop
+            )
 
-        Spacer(modifier = Modifier.height(24.dp))
+            Spacer(modifier = Modifier.height(24.dp))
 
-        Text(
-            text = "¡Hola! Soy Beto",
-            style = MaterialTheme.typography.headlineLarge,
-            textAlign = TextAlign.Center
-        )
+            Text(
+                text = "¡Hola! Soy Beto",
+                style = MaterialTheme.typography.headlineLarge,
+                textAlign = TextAlign.Center
+            )
 
-        Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(16.dp))
 
-        Text(
-            text = strings.getString(AppStrings.INFO_CONTENIDO),
-            style = MaterialTheme.typography.bodyLarge,
-            textAlign = TextAlign.Center
-        )
+            Text(
+                text = strings.getString(AppStrings.INFO_CONTENIDO),
+                style = MaterialTheme.typography.bodyLarge,
+                textAlign = TextAlign.Center
+            )
 
-        Spacer(modifier = Modifier.height(32.dp))
+            Spacer(modifier = Modifier.height(32.dp))
 
-        Button(onClick = { navController.navigate("menu") }) {
-            Text(strings.getString(AppStrings.INFO_BOTON_CONTINUAR))
+            Button(
+                onClick = { navController.navigate("menu") },
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(strings.getString(AppStrings.INFO_BOTON_CONTINUAR))
+            }
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+            OutlinedButton(
+                onClick = { navController.navigate("creditos") },
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(strings.getString(AppStrings.INFO_BOTON_CREDITOS))
+            }
         }
     }
 }

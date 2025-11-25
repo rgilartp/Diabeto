@@ -48,75 +48,85 @@ fun TensionGameScreen(navController: NavHostController) {
         }
     }
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(16.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.SpaceBetween
-    ) {
-        Box(
-            modifier = Modifier.fillMaxWidth(),
-            contentAlignment = Alignment.TopEnd
-        ) {
-            Text("$timeRemaining s", style = MaterialTheme.typography.headlineSmall)
-        }
+    Box(modifier = Modifier.fillMaxSize()) {
+        Image(
+            painter = painterResource(id = R.drawable.ic_beto_tension),
+            contentDescription = "Fondo",
+            modifier = Modifier.fillMaxSize(),
+            contentScale = ContentScale.Crop,
+            alpha = 0.15f
+        )
 
         Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(16.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
-            modifier = Modifier.weight(1f),
-            verticalArrangement = Arrangement.Center
+            verticalArrangement = Arrangement.SpaceBetween
         ) {
-            Image(
-                painter = painterResource(id = R.drawable.ic_beto_tension_background),
-                contentDescription = "Beto Presión",
-                modifier = Modifier
-                    .size(120.dp)
-                    .clip(RoundedCornerShape(16.dp)),
-                contentScale = ContentScale.Crop
-            )
-
-            Spacer(modifier = Modifier.height(24.dp))
-
-            Text(
-                text = "Control de Presión",
-                style = MaterialTheme.typography.headlineMedium
-            )
-            Spacer(modifier = Modifier.height(16.dp))
-            Text("$presion mmHg", style = MaterialTheme.typography.displaySmall)
-
-            Spacer(modifier = Modifier.height(24.dp))
-
-            val color = when {
-                presion > 120 -> Color.Red
-                presion < 80 -> Color(0xFFFFA500)
-                else -> Color.Green
-            }
-
-            LinearProgressIndicator(
-                progress = (presion / 150f).coerceIn(0f, 1f),
-                modifier = Modifier
-                    .fillMaxWidth(0.8f)
-                    .height(20.dp),
-                color = color
-            )
-
-            Spacer(modifier = Modifier.height(32.dp))
-
-            Button(
-                onClick = {
-                    if (gameActive) {
-                        presion = (presion + Random.nextInt(-10, 11)).coerceIn(60, 140)
-                    }
-                },
-                enabled = gameActive
+            Box(
+                modifier = Modifier.fillMaxWidth(),
+                contentAlignment = Alignment.TopEnd
             ) {
-                Text(strings.getString(AppStrings.TENSION_BOTON_INFLAR))
+                Text("$timeRemaining s", style = MaterialTheme.typography.headlineSmall)
             }
-        }
 
-        Button(onClick = { navController.popBackStack() }) {
-            Text("Salir")
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.Center
+            ) {
+                Image(
+                    painter = painterResource(id = R.drawable.ic_beto_tension),
+                    contentDescription = "Beto Presión",
+                    modifier = Modifier
+                        .size(120.dp)
+                        .clip(RoundedCornerShape(16.dp)),
+                    contentScale = ContentScale.Crop
+                )
+
+                Spacer(modifier = Modifier.height(24.dp))
+
+                Text(
+                    text = "Control de Presión",
+                    style = MaterialTheme.typography.headlineMedium
+                )
+                Spacer(modifier = Modifier.height(16.dp))
+                Text("$presion mmHg", style = MaterialTheme.typography.displaySmall)
+
+                Spacer(modifier = Modifier.height(24.dp))
+
+                val color = when {
+                    presion > 120 -> Color.Red
+                    presion < 80 -> Color(0xFFFFA500)
+                    else -> Color.Green
+                }
+
+                LinearProgressIndicator(
+                    progress = (presion / 150f).coerceIn(0f, 1f),
+                    modifier = Modifier
+                        .fillMaxWidth(0.8f)
+                        .height(20.dp),
+                    color = color
+                )
+
+                Spacer(modifier = Modifier.height(32.dp))
+
+                Button(
+                    onClick = {
+                        if (gameActive) {
+                            presion = (presion + Random.nextInt(-10, 11)).coerceIn(60, 140)
+                        }
+                    },
+                    enabled = gameActive
+                ) {
+                    Text(strings.getString(AppStrings.TENSION_BOTON_INFLAR))
+                }
+            }
+
+            Button(onClick = { navController.popBackStack() }) {
+                Text("Salir")
+            }
         }
     }
 }
