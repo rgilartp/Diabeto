@@ -1,6 +1,8 @@
 <resources>
     <string name="app_name" translatable="false">Diabeto</string>
-    <string name="BotonConoceBeto">Conoce a Beto</string>
+    <string name="HolaBeto">¡Hola! soy Beto</string>
+    <string name="DondeIr">¿A dónde quieres ir?</string>
+
     <string name="BotonCreditos">Creditos</string>
     <string name="TituloCreditos">CREDITOS</string>
     <string name="TituloDesarrolladores">Desarrolladores</string>
@@ -15,11 +17,12 @@
     <string name="NombreMariaTEC" translatable="false">María Mansilla</string>
     <string name="NombreNataliaTEC" translatable="false">Natalia Kooper</string>
     <string name="NombreRodigoTEC" translatable="false">Rodrigo Gaytán</string>
-    <string name="NombreDanielTEC" translatable="false">Daniel </string>
+    <string name="NombreDanielTEC" translatable="false">Daniel Nolasco</string>
     <string name="NombreDavidTEC" translatable="false">David Parra</string>
-    <string name="NombreodrigoTEC" translatable="false">Rodrigo Gaytán</string>
-    <string name="NombrRodrigoTEC" translatable="false">Rodrigo Gaytán</string>
-    <string name="NombeRodrigoTEC" translatable="false">Rodrigo Gaytán</string>
+    <string name="NombreManuelTEC" translatable="false">Manuel Carreras</string>
+    <string name="NombreIvanTEC" translatable="false">Ivan Reyes</string>
+    <string name="NombreOscarTEC" translatable="false">Oscar González</string>
+
 
     <string name="TituloConsultores">Consultores</string>
     <string name="NombreAlyssaFL" translatable="false">Alyssa Guzman</string>
@@ -37,6 +40,8 @@
 
 
     <string name="BotonHospital">HOSPITAL</string>
+    <string name="BienvenidoHospital">¡Bienvenido al Hospital!</string>
+    <string name="InfoHospital">Aquí puedes aprender sobre dos controles importantes para tu salud. ¿Cúal quieres probar?</string>
 
     <string name="BotonControlPresion">Controla la presión</string>
     <string name="TituloControlPresion">JUEGO DE CONTROLAR LA PRESIÓN</string>
@@ -48,6 +53,7 @@
     <string name="TextoPresionBuena">✅ ¡Excelente trabajo! Mi presión está en un nivel saludable y mis riñones pueden descansar tranquilos 💓. Cuando la presión está bien, la sangre circula mejor y no me lastimo.¡Gracias por cuidarme! 🩷</string>
     <string name="BotonIntentaloNuevamente">INTENTALO DE NUEVO</string>
     <string name="BotonInicio">INICIO</string>
+    <string name="BotonVolver">VOLVER</string>
 
     <string name="BotonGlucosa">Chequea la glucosa</string>
     <string name="TituloChequeoGlucosa">JUEGO DE CHEQUEAR LA GLUCOSA</string>
@@ -69,6 +75,20 @@
     <string name="TextoMalAlimentado">❗ ¡Ups! Este plato puede hacerme daño 😟Algunos alimentos no son recomendados para mis riñoncitos.Inténtalo de nuevo eligiendo frutas con fibra, verduras y proteínas suaves 💚</string>
     <string name="TextoAlimentoRegular">👍 ¡Vas muy bien!Solo hay algunos alimentos que no son los mejores para mí.Revisa los que tienen mucha azúcar, grasa o sal y vuelve a intentarlo.</string>
     <string name="TextoBienAlimentado">✅ ¡Felicidades!Elegiste alimentos saludables y balanceados 🌿Esto ayuda a cuidar mis riñones, controlar el azúcar y sentirme con energía.</string>
+    <string name="TextoError">Errores: </string>
+    <string name="Pescado">Pescado</string>
+    <string name="Pollo">Pollo: </string>
+    <string name="Brócolo">Brócoli</string>
+    <string name="Olivas">Olivas</string>
+    <string name="Manzana">Manzana</string>
+    <string name="Huevo">Huevo</string>
+    <string name="Hamburguesa">Hamburguesa</string>
+    <string name="PapasFritas">Papas fritas</string>
+    <string name="Refresco">Refresco</string>
+    <string name="Dulce">Dulce</string>
+    <string name="Banana">Banana</string>
+
+
 
 
     <string name="BotonParque">PARQUE</string>
@@ -80,6 +100,18 @@
     <string name="TextoMuyPocosGoles">❌ ¡Uy! Esta vez no alcanzamos. Necesito moverme más para estar saludable.¡Intentemos otra vez!</string>
     <string name="TextoBuenosGoles">✅ ¡Buen trabajo!Hicimos ejercicio y me ayudaste a estar más fuerte.¡Vamos por otro!</string>
     <string name="TextoMuyBuenosGoles">⭐ ¡Increíble! ¡Moviste muchísimo tu cuerpo y me hiciste muy feliz! ¡Así cuidas mis riñones!</string>
+    <string name="TextoGoles">Goles: </string>
 
+
+    <string name="DatoCurioso1">⏰ Dormir poco, horarios irregulares y mala calidad de sueño empeoran el perfil metabólico.</string>
+    <string name="DatoCurioso2">🧠💥 El sueño deficiente provoca un estado de estrés crónico que daña órganos — incluidos los riñones.</string>
+    <string name="DatoCurioso3">🩸📈 Dormir mal sube la glucosa y la presión arterial, dos enemigos directos del riñón.</string>
+    <string name="DatoCurioso4">🔥🧾 El mal sueño aumenta sustancias inflamatorias que actúan como “fuego lento” en los riñones.</string>
+    <string name="DatoCurioso5">🧩 Aunque no hay prueba directa, hay vínculo indirecto: mal sueño → resistencia insulínica → mal control glucémico → riesgo de nefropatía.</string>
+    <string name="DatoCurioso6">🌙✨ La melatonina (producida al dormir) es un antioxidante que protege y ayuda a reparar tejidos renales.</string>
+    <string name="DatoCurioso7">🩺📋 El abordaje clínico integral debe incluir higiene del sueño como medida preventiva frente a complicaciones renales.</string>
+    <string name="DatoCurioso8">🔁 Es como “acelerador y freno”: dormir mal sube azúcar/ presión (acelera daño) y reduce reparación (freno apagado).</string>
+    <string name="DatoCurioso9">🔍💤 La privación de sueño puede hacer que el cuerpo responda más lento a la insulina, empeorando el control del azúcar.</string>
+    <string name="DatoCurioso10">🌡️📉 Dormir bien favorece el “descenso fisiológico nocturno” de la presión arterial, clave para proteger el riñón.</string>
 
 </resources>
