@@ -16,14 +16,11 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import com.sigmotoa.diabeto.R
-import com.sigmotoa.diabeto.constants.AppStrings
-import com.sigmotoa.diabeto.providers.StringProvider
 import kotlin.random.Random
 
 @Composable
 fun TensionGameScreen(navController: NavHostController) {
     val context = LocalContext.current
-    val strings = StringProvider(context)
     var presion by remember { mutableStateOf(100) }
     var timeRemaining by remember { mutableStateOf(10) }
     var gameActive by remember { mutableStateOf(true) }
@@ -36,12 +33,8 @@ fun TensionGameScreen(navController: NavHostController) {
                 }
                 override fun onFinish() {
                     gameActive = false
-                    val resultado = when {
-                        presion > 120 -> "alto"
-                        presion < 80 -> "bajo"
-                        else -> "perfecto"
-                    }
-                    navController.navigate("resultado_tension/$resultado")
+                    // Envía el valor numérico de presión
+                    navController.navigate("resultado_tension/$presion")
                 }
             }
             timer.start()
@@ -64,13 +57,18 @@ fun TensionGameScreen(navController: NavHostController) {
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.SpaceBetween
         ) {
+            // Temporizador en la esquina superior derecha
             Box(
                 modifier = Modifier.fillMaxWidth(),
                 contentAlignment = Alignment.TopEnd
             ) {
-                Text("$timeRemaining s", style = MaterialTheme.typography.headlineSmall)
+                Text(
+                    "$timeRemaining s",
+                    style = MaterialTheme.typography.headlineSmall
+                )
             }
 
+            // Contenido principal del juego
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 modifier = Modifier.weight(1f),
@@ -87,18 +85,26 @@ fun TensionGameScreen(navController: NavHostController) {
 
                 Spacer(modifier = Modifier.height(24.dp))
 
+                // Título
                 Text(
-                    text = "Control de Presión",
+                    text = context.getString(R.string.TituloControlPresion),
                     style = MaterialTheme.typography.headlineMedium
                 )
+
                 Spacer(modifier = Modifier.height(16.dp))
-                Text("$presion mmHg", style = MaterialTheme.typography.displaySmall)
+
+                // Valor de presión
+                Text(
+                    "$presion mmHg",
+                    style = MaterialTheme.typography.displaySmall
+                )
 
                 Spacer(modifier = Modifier.height(24.dp))
 
+                // Barra de progreso con color según presión
                 val color = when {
                     presion > 120 -> Color.Red
-                    presion < 80 -> Color(0xFFFFA500)
+                    presion < 90 -> Color(0xFFFFA500)  // Naranja para presión baja
                     else -> Color.Green
                 }
 
@@ -112,6 +118,7 @@ fun TensionGameScreen(navController: NavHostController) {
 
                 Spacer(modifier = Modifier.height(32.dp))
 
+                // Botón para inflar/cambiar presión
                 Button(
                     onClick = {
                         if (gameActive) {
@@ -120,12 +127,15 @@ fun TensionGameScreen(navController: NavHostController) {
                     },
                     enabled = gameActive
                 ) {
-                    Text(strings.getString(AppStrings.TENSION_BOTON_INFLAR))
+                    Text(context.getString(R.string.BotonInflar))
                 }
             }
 
-            Button(onClick = { navController.popBackStack() }) {
-                Text("Salir")
+            // Botón Salir
+            Button(
+                onClick = { navController.popBackStack() }
+            ) {
+                Text(context.getString(R.string.BotonVolver))
             }
         }
     }

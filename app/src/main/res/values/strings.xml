@@ -45,11 +45,11 @@
 
     <string name="BotonControlPresion">Controla la presión</string>
     <string name="TituloControlPresion">JUEGO DE CONTROLAR LA PRESIÓN</string>
-    <string name="TextoControlaPresion">La presión arterial es la fuerza con la que la sangre viaja por tu cuerpo 💓 Se mide asi: 80 - 120: ¡Esta perfecta! +120: ¡Cuidado tienes la presion muy alta! -80: ¡Cuidado tienes la presion muy baja! Cuando la presión sube mucho, el corazón trabaja extra y los riñones se cansan. ¡Ayúdame a mantenerla en el nivel correcto!</string>
+    <string name="TextoControlaPresion">La presión arterial es la fuerza con la que la sangre viaja por tu cuerpo 💓 Se mide asi: 90 - 120: ¡Esta perfecta! +120: ¡Cuidado tienes la presion muy alta! -80: ¡Cuidado tienes la presion muy baja! Cuando la presión sube mucho, el corazón trabaja extra y los riñones se cansan. ¡Ayúdame a mantenerla en el nivel correcto!</string>
     <string name="BotonTomarPresion">TOMAR PRESIÓN</string>
     <string name="BotonInflar">INFLAR</string>
     <string name="TextoPresionMuyAlta">❌ ¡Uy! Esta presión está muy alta 🫣 Cuando llega tan arriba, mis riñones se lastiman y me siento en peligro. Necesito que la mantengamos más bajita para estar seguro. ¡Intenta otra vez, yo confío en ti! 💕</string>
-    <string name="TextoPresionAlta">⚠️ ¡Buen intento! La presión está un poquito alta y necesito que lo intentemos otra vez. Cuando sube demasiado, me canso y me esfuerzo de más.¡Tú puedes! Intenta dejarla un poquito más bajita 💪</string>
+    <string name="TextoPresionBaja">⚠️ ¡Casi! La presión está un poquito baja y necesito que lo intentemos otra vez. Cuando baja demasiado, me siento débil y sin energía. ¡Tú puedes! Intenta subirla un poquito más 💪</string>
     <string name="TextoPresionBuena">✅ ¡Excelente trabajo! Mi presión está en un nivel saludable y mis riñones pueden descansar tranquilos 💓. Cuando la presión está bien, la sangre circula mejor y no me lastimo.¡Gracias por cuidarme! 🩷</string>
     <string name="BotonIntentaloNuevamente">INTENTALO DE NUEVO</string>
     <string name="BotonInicio">INICIO</string>
@@ -86,9 +86,7 @@
     <string name="PapasFritas">Papas fritas</string>
     <string name="Refresco">Refresco</string>
     <string name="Dulce">Dulce</string>
-    <string name="Banana">Banana</string>
-
-
+    <string name="Mantequilla">Mantequilla</string>
 
 
     <string name="BotonParque">PARQUE</string>
@@ -103,6 +101,7 @@
     <string name="TextoGoles">Goles: </string>
 
 
+    <string name="TituloDatoCurioso"> DATOS CURIOSOS </string>
     <string name="DatoCurioso1">⏰ Dormir poco, horarios irregulares y mala calidad de sueño empeoran el perfil metabólico.</string>
     <string name="DatoCurioso2">🧠💥 El sueño deficiente provoca un estado de estrés crónico que daña órganos — incluidos los riñones.</string>
     <string name="DatoCurioso3">🩸📈 Dormir mal sube la glucosa y la presión arterial, dos enemigos directos del riñón.</string>
@@ -113,5 +112,6 @@
     <string name="DatoCurioso8">🔁 Es como “acelerador y freno”: dormir mal sube azúcar/ presión (acelera daño) y reduce reparación (freno apagado).</string>
     <string name="DatoCurioso9">🔍💤 La privación de sueño puede hacer que el cuerpo responda más lento a la insulina, empeorando el control del azúcar.</string>
     <string name="DatoCurioso10">🌡️📉 Dormir bien favorece el “descenso fisiológico nocturno” de la presión arterial, clave para proteger el riñón.</string>
+
 
 </resources>

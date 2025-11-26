@@ -15,25 +15,33 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import com.sigmotoa.diabeto.R
-import com.sigmotoa.diabeto.providers.StringProvider
-import com.sigmotoa.diabeto.constants.AppStrings
+
 
 @Composable
-fun ResultadoTensionScreen(navController: NavHostController, resultado: String) {
+fun ResultadoTensionScreen(navController: NavHostController, presion: Int) {
     val context = LocalContext.current
-    val strings = StringProvider(context)
-    val mensaje = when (resultado) {
-        "Muy Alta" -> strings.getString(AppStrings.TENSION_RESULTADOS_MUYALTA)
-        "Alta" -> strings.getString(AppStrings.TENSION_RESULTADOS_ALTO)
-        else -> strings.getString(AppStrings.TENSION_RESULTADOS_PERFECTO)
-    }
 
-    val imagen = when (resultado) {
-        "Muy elevada" -> R.drawable.ic_resultado_tension_superalta
-        "Alta" -> R.drawable.ic_resultado_tension_alto
-        else -> R.drawable.ic_resultado_tension_bien
+
+    // Determinar el nivel según el valor de presión
+    val (nivel, mensaje, imagen) = when {
+        presion > 120 -> Triple(
+            "alto",
+            context.getString(R.string.TextoPresionMuyAlta),
+            R.drawable.ic_resultado_tension_superalta
+        )
+        presion < 90 -> Triple(
+            "bajo",
+            context.getString(R.string.TextoPresionBaja),
+            R.drawable.ic_resultado_tension_bajo
+        )
+        else -> Triple(
+            "normal",
+            context.getString(R.string.TextoPresionBuena),
+            R.drawable.ic_resultado_tension_bien
+        )
     }
 
     Box(modifier = Modifier.fillMaxSize()) {
@@ -61,19 +69,53 @@ fun ResultadoTensionScreen(navController: NavHostController, resultado: String) 
                     .clip(RoundedCornerShape(16.dp)),
                 contentScale = ContentScale.Crop
             )
+
             Spacer(modifier = Modifier.height(24.dp))
+
+            // MOSTRAR EL VALOR DE PRESIÓN
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.primaryContainer
+                )
+            ) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(16.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Text(
+                        text = "Presión Arterial",
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Text(
+                        text = "$presion mmHg",
+                        style = MaterialTheme.typography.headlineLarge.copy(fontSize = 40.sp),
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                }
+            }
+
+            Spacer(modifier = Modifier.height(24.dp))
+
             Text(
                 text = mensaje,
                 style = MaterialTheme.typography.headlineMedium,
                 textAlign = TextAlign.Center
             )
+
             Spacer(modifier = Modifier.height(32.dp))
+
             Button(onClick = { navController.navigate("menu") }) {
-                Text(strings.getString(AppStrings.BOTON_INICIO))
+                Text(context.getString(R.string.BotonInicio))
             }
+
             Spacer(modifier = Modifier.height(8.dp))
-            TextButton(onClick = { navController.navigate("tension") }) {
-                Text(strings.getString(AppStrings.BOTON_INTENTAR))
+
+            TextButton(onClick = { navController.navigate("info_tension") }) {
+                Text(context.getString(R.string.BotonIntentaloNuevamente))
             }
         }
     }

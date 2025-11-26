@@ -17,13 +17,11 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import com.sigmotoa.diabeto.R
-import com.sigmotoa.diabeto.constants.AppStrings
-import com.sigmotoa.diabeto.providers.StringProvider
+
 
 @Composable
 fun InfoPlatoScreen(navController: NavHostController) {
     val context = LocalContext.current
-    val strings = StringProvider(context)
 
     Box(modifier = Modifier.fillMaxSize()) {
         Image(
@@ -54,7 +52,7 @@ fun InfoPlatoScreen(navController: NavHostController) {
             Spacer(modifier = Modifier.height(24.dp))
 
             Text(
-                text = strings.getString(AppStrings.PLATO_TITULO),
+                context.getString(R.string.TituloPlatoSaludable),
                 style = MaterialTheme.typography.headlineMedium,
                 textAlign = TextAlign.Center
             )
@@ -62,7 +60,7 @@ fun InfoPlatoScreen(navController: NavHostController) {
             Spacer(modifier = Modifier.height(16.dp))
 
             Text(
-                text = strings.getString(AppStrings.PLATO_INFO),
+                context.getString(R.string.TextoPlatoSaludable),
                 style = MaterialTheme.typography.bodyLarge,
                 textAlign = TextAlign.Center
             )
@@ -70,13 +68,13 @@ fun InfoPlatoScreen(navController: NavHostController) {
             Spacer(modifier = Modifier.height(32.dp))
 
             Button(onClick = { navController.navigate("plato") }) {
-                Text("¡Vamos a armar el plato!")
+                Text(text =context.getString(R.string.BotonACOMER) )
             }
 
             Spacer(modifier = Modifier.height(8.dp))
 
             TextButton(onClick = { navController.popBackStack() }) {
-                Text("Volver")
+               Text(text = context.getString(R.string.BotonInicio))
             }
         }
     }

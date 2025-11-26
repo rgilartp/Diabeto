@@ -14,13 +14,10 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import com.sigmotoa.diabeto.R
-import com.sigmotoa.diabeto.constants.AppStrings
-import com.sigmotoa.diabeto.providers.StringProvider
 
 @Composable
 fun MenuScreen(navController: NavHostController) {
     val context = LocalContext.current
-    val strings = StringProvider(context)
 
     Box(modifier = Modifier.fillMaxSize()) {
         Image(
@@ -50,13 +47,13 @@ fun MenuScreen(navController: NavHostController) {
             Spacer(modifier = Modifier.height(16.dp))
 
             Text(
-                text = strings.getString(AppStrings.MENU_TITULO),
+                context.getString(R.string.BotonMiniJuegos),
                 style = MaterialTheme.typography.headlineLarge
             )
 
             Spacer(modifier = Modifier.height(8.dp))
 
-            Text(text = "¿A dónde quieres ir?")
+            Text(text = context.getString(R.string.DondeIr))
 
             Spacer(modifier = Modifier.height(32.dp))
 
@@ -70,7 +67,7 @@ fun MenuScreen(navController: NavHostController) {
                     modifier = Modifier.size(24.dp)
                 )
                 Spacer(modifier = Modifier.width(8.dp))
-                Text(strings.getString(AppStrings.MENU_HOSPITAL))
+                Text(text =context.getString(R.string.BotonHospital) )
             }
 
             Spacer(modifier = Modifier.height(16.dp))
@@ -85,7 +82,7 @@ fun MenuScreen(navController: NavHostController) {
                     modifier = Modifier.size(24.dp)
                 )
                 Spacer(modifier = Modifier.width(8.dp))
-                Text(strings.getString(AppStrings.MENU_PARQUE))
+                Text(text = context.getString(R.string.BotonParque))
             }
 
             Spacer(modifier = Modifier.height(16.dp))
@@ -100,7 +97,7 @@ fun MenuScreen(navController: NavHostController) {
                     modifier = Modifier.size(24.dp)
                 )
                 Spacer(modifier = Modifier.width(8.dp))
-                Text(strings.getString(AppStrings.MENU_RESTAURANTE))
+                Text(text = context.getString(R.string.BotonRestaurante))
             }
         }
     }

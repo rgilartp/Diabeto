@@ -17,13 +17,11 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import com.sigmotoa.diabeto.R
-import com.sigmotoa.diabeto.constants.AppStrings
-import com.sigmotoa.diabeto.providers.StringProvider
+
 
 @Composable
 fun InfoTensionScreen(navController: NavHostController) {
     val context = LocalContext.current
-    val strings = StringProvider(context)
 
     Box(modifier = Modifier.fillMaxSize()) {
         Image(
@@ -54,7 +52,7 @@ fun InfoTensionScreen(navController: NavHostController) {
             Spacer(modifier = Modifier.height(24.dp))
 
             Text(
-                text = strings.getString(AppStrings.TENSION_TITULO),
+                context.getString(R.string.TituloControlPresion),
                 style = MaterialTheme.typography.headlineMedium,
                 textAlign = TextAlign.Center
             )
@@ -62,7 +60,7 @@ fun InfoTensionScreen(navController: NavHostController) {
             Spacer(modifier = Modifier.height(16.dp))
 
             Text(
-                text = strings.getString(AppStrings.TENSION_INFO),
+                context.getString(R.string.TextoControlaPresion),
                 style = MaterialTheme.typography.bodyLarge,
                 textAlign = TextAlign.Center
             )
@@ -70,13 +68,13 @@ fun InfoTensionScreen(navController: NavHostController) {
             Spacer(modifier = Modifier.height(32.dp))
 
             Button(onClick = { navController.navigate("tension") }) {
-                Text("¡Vamos a medir!")
+                Text(text = context.getString(R.string.BotonTomarPresion))
             }
 
             Spacer(modifier = Modifier.height(8.dp))
 
             TextButton(onClick = { navController.popBackStack() }) {
-                Text("Volver")
+                Text(text = context.getString(R.string.BotonInicio))
             }
         }
     }
