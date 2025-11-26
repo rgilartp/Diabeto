@@ -17,13 +17,10 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import com.sigmotoa.diabeto.R
-import com.sigmotoa.diabeto.constants.AppStrings
-import com.sigmotoa.diabeto.providers.StringProvider
 
 @Composable
 fun InfoGlucosaScreen(navController: NavHostController) {
     val context = LocalContext.current
-    val strings = StringProvider(context)
 
     Box(modifier = Modifier.fillMaxSize()) {
         Image(
@@ -54,7 +51,7 @@ fun InfoGlucosaScreen(navController: NavHostController) {
             Spacer(modifier = Modifier.height(24.dp))
 
             Text(
-                text = strings.getString(AppStrings.GLUCOSA_TITULO),
+               context.getString(R.string.TituloChequeoGlucosa),
                 style = MaterialTheme.typography.headlineMedium,
                 textAlign = TextAlign.Center
             )
@@ -62,36 +59,22 @@ fun InfoGlucosaScreen(navController: NavHostController) {
             Spacer(modifier = Modifier.height(16.dp))
 
             Text(
-                text = strings.getString(AppStrings.GLUCOSA_INFO),
+                context.getString(R.string.TextoChequeoGlucosa),
                 style = MaterialTheme.typography.bodyLarge,
                 textAlign = TextAlign.Center
             )
 
-            Spacer(modifier = Modifier.height(16.dp))
-
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                colors = CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.secondaryContainer
-                )
-            ) {
-                Text(
-                    text = strings.getString(AppStrings.GLUCOSA_RECUERDA),
-                    modifier = Modifier.padding(16.dp),
-                    textAlign = TextAlign.Center
-                )
-            }
 
             Spacer(modifier = Modifier.height(32.dp))
 
             Button(onClick = { navController.navigate("glucosa") }) {
-                Text("¡Vamos a medir!")
+                Text(text = context.getString(R.string.BotonUsarGlucometro))
             }
 
             Spacer(modifier = Modifier.height(8.dp))
 
             TextButton(onClick = { navController.popBackStack() }) {
-                Text("Volver")
+                Text(text =context.getString(R.string.BotonVolver) )
             }
         }
     }

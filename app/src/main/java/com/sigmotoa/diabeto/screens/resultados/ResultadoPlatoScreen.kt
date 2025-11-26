@@ -17,17 +17,16 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import com.sigmotoa.diabeto.R
-import com.sigmotoa.diabeto.providers.StringProvider
-import com.sigmotoa.diabeto.constants.AppStrings
+
 
 @Composable
 fun ResultadoPlatoScreen(navController: NavHostController, errores: Int) {
     val context = LocalContext.current
-    val strings = StringProvider(context)
+
     val mensaje = when {
-        errores > 3 -> strings.getString(AppStrings.PLATO_MAL)
-        errores > 0 -> strings.getString(AppStrings.PLATO_CASI)
-        else -> strings.getString(AppStrings.PLATO_BIEN)
+        errores > 3 -> context.getString(R.string.TextoMalAlimentado)
+        errores > 0 -> context.getString(R.string.TextoAlimentoRegular)
+        else -> context.getString(R.string.TextoBienAlimentado)
     }
 
     val imagen = when {
@@ -68,14 +67,14 @@ fun ResultadoPlatoScreen(navController: NavHostController, errores: Int) {
                 textAlign = TextAlign.Center
             )
             Spacer(modifier = Modifier.height(16.dp))
-            Text("Errores: $errores")
+            Text(text = context.getString(R.string.TextoError) + "$errores")
             Spacer(modifier = Modifier.height(32.dp))
             Button(onClick = { navController.navigate("menu") }) {
-                Text(strings.getString(AppStrings.BOTON_INICIO))
+                Text(text =context.getString(R.string.BotonInicio) )
             }
             Spacer(modifier = Modifier.height(8.dp))
             TextButton(onClick = { navController.navigate("plato") }) {
-                Text(strings.getString(AppStrings.BOTON_INTENTAR))
+               Text(text = context.getString(R.string.BotonIntentaloNuevamente))
             }
         }
     }

@@ -16,13 +16,12 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import com.sigmotoa.diabeto.R
-import com.sigmotoa.diabeto.constants.AppStrings
-import com.sigmotoa.diabeto.providers.StringProvider
+
 
 @Composable
 fun CreditosScreen(navController: NavHostController) {
     val context = LocalContext.current
-    val strings = StringProvider(context)
+
 
     Box(modifier = Modifier.fillMaxSize()) {
         Image(
@@ -41,7 +40,7 @@ fun CreditosScreen(navController: NavHostController) {
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Text(
-                text = strings.getString(AppStrings.CREDITOS_TITULO),
+               context.getString(R.string.TituloCreditos),
                 style = MaterialTheme.typography.headlineLarge,
                 fontWeight = FontWeight.Bold,
                 textAlign = TextAlign.Center
@@ -50,7 +49,7 @@ fun CreditosScreen(navController: NavHostController) {
             Spacer(modifier = Modifier.height(24.dp))
 
             Text(
-                text = strings.getString(AppStrings.CREDITOS_DESARROLLADORES),
+                context.getString(R.string.TituloDesarrolladores),
                 style = MaterialTheme.typography.headlineMedium,
                 fontWeight = FontWeight.Bold
             )
@@ -63,7 +62,7 @@ fun CreditosScreen(navController: NavHostController) {
             Spacer(modifier = Modifier.height(24.dp))
 
             Text(
-                text = strings.getString(AppStrings.CREDITOS_ASOCIADOS),
+                context.getString(R.string.TituloAsociados),
                 style = MaterialTheme.typography.headlineMedium,
                 fontWeight = FontWeight.Bold
             )
@@ -77,7 +76,7 @@ fun CreditosScreen(navController: NavHostController) {
             Spacer(modifier = Modifier.height(24.dp))
 
             Text(
-                text = strings.getString(AppStrings.CREDITOS_CONSULTORES),
+                context.getString(R.string.TituloConsultores),
                 style = MaterialTheme.typography.headlineMedium,
                 fontWeight = FontWeight.Bold
             )
@@ -90,7 +89,7 @@ fun CreditosScreen(navController: NavHostController) {
             Spacer(modifier = Modifier.height(24.dp))
 
             Text(
-                text = strings.getString(AppStrings.CREDITOS_TUTORES),
+                context.getString(R.string.TituloTutores),
                 style = MaterialTheme.typography.headlineMedium,
                 fontWeight = FontWeight.Bold
             )
@@ -105,7 +104,7 @@ fun CreditosScreen(navController: NavHostController) {
                 onClick = { navController.popBackStack() },
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Text("Volver")
+                Text(text = context.getString(R.string.BotonVolver))
             }
         }
     }

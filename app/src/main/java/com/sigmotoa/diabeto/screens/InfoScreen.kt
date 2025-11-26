@@ -15,13 +15,11 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import com.sigmotoa.diabeto.R
-import com.sigmotoa.diabeto.constants.AppStrings
-import com.sigmotoa.diabeto.providers.StringProvider
+
 
 @Composable
 fun InfoScreen(navController: NavHostController) {
     val context = LocalContext.current
-    val strings = StringProvider(context)
 
     Box(modifier = Modifier.fillMaxSize()) {
         Image(
@@ -51,7 +49,7 @@ fun InfoScreen(navController: NavHostController) {
             Spacer(modifier = Modifier.height(24.dp))
 
             Text(
-                text = "¡Hola! Soy Beto",
+                context.getString(R.string.HolaBeto),
                 style = MaterialTheme.typography.headlineLarge,
                 textAlign = TextAlign.Center
             )
@@ -59,7 +57,7 @@ fun InfoScreen(navController: NavHostController) {
             Spacer(modifier = Modifier.height(16.dp))
 
             Text(
-                text = strings.getString(AppStrings.INFO_CONTENIDO),
+                context.getString(R.string.TextoIntroduccion),
                 style = MaterialTheme.typography.bodyLarge,
                 textAlign = TextAlign.Center
             )
@@ -70,7 +68,7 @@ fun InfoScreen(navController: NavHostController) {
                 onClick = { navController.navigate("menu") },
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Text(strings.getString(AppStrings.INFO_BOTON_CONTINUAR))
+                Text(text = context.getString(R.string.BotonMiniJuegos))
             }
 
             Spacer(modifier = Modifier.height(16.dp))
@@ -79,7 +77,7 @@ fun InfoScreen(navController: NavHostController) {
                 onClick = { navController.navigate("creditos") },
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Text(strings.getString(AppStrings.INFO_BOTON_CREDITOS))
+                Text(text = context.getString(R.string.BotonCreditos) )
             }
         }
     }

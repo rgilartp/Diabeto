@@ -23,13 +23,13 @@
     <string name="SubTituloSeleccionaAlimentos">Select the healthy food items</string>
     <string name="TextoBienAlimentado">✅ Congratulations! You chose healthy and balanced foods 🌿 This helps care for my kidneys, control blood sugar, and make me feel energetic.</string>
     <string name="TextoError">"Fails: "</string>
-    <string name="Banana">Banana</string>
+    <string name="Mantequilla">Butter</string>
     <string name="BotonParque">PARK</string>
     <string name="BienvenidoHospital">Welcome to the Hospital!</string>
     <string name="InfoHospital">Here you can learn about two important health checks. Which one do you want to try?</string>
     <string name="BotonControlPresion">Control blood pressure</string>
     <string name="TituloControlPresion">GAME: CONTROL YOUR BP</string>
-    <string name="TextoPresionAlta">⚠️ Good try! The pressure is a little high and I need us to try again. When it goes up too much, I get tired and overexert myself. You can do it! Try to keep it a little lower 💪</string>
+    <string name="TextoPresionBaja">⚠️ Almost! Your blood pressure is a little low and I need us to try again. When it drops too much, I feel weak and without energy. You can do it! Try to raise it a little more 💪</string>
     <string name="TextoPresionBuena">✅ Excellent job! My pressure is at a healthy level and my kidneys can rest easy 💓. When the pressure is good, blood flows better and I don\'t get hurt. Thank you for taking care of me! 🩷</string>
     <string name="BotonIntentaloNuevamente">TRY AGAIN</string>
     <string name="TextoPresionMuyAlta">❌ Oh no! this blood pressure is too high🫣  When I get this high, my kidneys get hurt and I feel in danger.  Try again I believe in you! 💕</string>
@@ -53,6 +53,7 @@
     <string name="TextoMuyBuenosGoles">⭐ Incredible! You moved your body so much and made me very happy! That\'s how you take care of my kidneys!</string>
     <string name="TextoMuyPocosGoles">❌ Oh! This time we didn\'t make it. I need to move more to be healthy. Let\'s try again!</string>
     <string name="TextoGoles">"Score: "</string>
+    <string name="TituloDatoCurioso">FUN FACTS</string>
     <string name="DatoCurioso1">⏰ Short sleep, irregular schedules, and poor sleep quality worsen the metabolic profile.</string>
     <string name="DatoCurioso2">🧠💥 Poor sleep causes a state of chronic stress that damages organs — including the kidneys.</string>
     <string name="DatoCurioso3">🩸📈 Sleeping poorly raises glucose and blood pressure, two direct enemies of the kidney.</string>

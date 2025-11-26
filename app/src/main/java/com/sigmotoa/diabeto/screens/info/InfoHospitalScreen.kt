@@ -15,13 +15,10 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import com.sigmotoa.diabeto.R
-import com.sigmotoa.diabeto.constants.AppStrings
-import com.sigmotoa.diabeto.providers.StringProvider
 
 @Composable
 fun InfoHospitalScreen(navController: NavHostController) {
     val context = LocalContext.current
-    val strings = StringProvider(context)
 
     Box(modifier = Modifier.fillMaxSize()) {
         Image(
@@ -51,7 +48,7 @@ fun InfoHospitalScreen(navController: NavHostController) {
             Spacer(modifier = Modifier.height(24.dp))
 
             Text(
-                text = "¡Bienvenido al Hospital!",
+                context.getString(R.string.BienvenidoHospital),
                 style = MaterialTheme.typography.headlineMedium,
                 textAlign = TextAlign.Center
             )
@@ -59,7 +56,7 @@ fun InfoHospitalScreen(navController: NavHostController) {
             Spacer(modifier = Modifier.height(16.dp))
 
             Text(
-                text = "Aquí puedes aprender sobre dos controles importantes para tu salud. ¿Cuál quieres probar?",
+                context.getString(R.string.InfoHospital),
                 style = MaterialTheme.typography.bodyLarge,
                 textAlign = TextAlign.Center
             )
@@ -72,12 +69,8 @@ fun InfoHospitalScreen(navController: NavHostController) {
             ) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Text(
-                        text = strings.getString(AppStrings.TENSION_BOTON_CONTROL),
+                        context.getString(R.string.BotonControlPresion),
                         style = MaterialTheme.typography.titleMedium
-                    )
-                    Text(
-                        text = "Mide tu presión arterial",
-                        style = MaterialTheme.typography.bodySmall
                     )
                 }
             }
@@ -90,12 +83,8 @@ fun InfoHospitalScreen(navController: NavHostController) {
             ) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Text(
-                        text = strings.getString(AppStrings.GLUCOSA_BOTON),
+                        context.getString(R.string.BotonGlucosa),
                         style = MaterialTheme.typography.titleMedium
-                    )
-                    Text(
-                        text = "Mide tu glucosa en sangre",
-                        style = MaterialTheme.typography.bodySmall
                     )
                 }
             }
@@ -103,7 +92,7 @@ fun InfoHospitalScreen(navController: NavHostController) {
             Spacer(modifier = Modifier.height(24.dp))
 
             TextButton(onClick = { navController.popBackStack() }) {
-                Text("Volver al Menú")
+                Text(text = context.getString(R.string.BotonInicio))
             }
         }
     }

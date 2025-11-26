@@ -16,13 +16,11 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import com.sigmotoa.diabeto.R
-import com.sigmotoa.diabeto.constants.AppStrings
-import com.sigmotoa.diabeto.providers.StringProvider
+
 
 @Composable
 fun MovimientoGameScreen(navController: NavHostController) {
     val context = LocalContext.current
-    val strings = StringProvider(context)
     var goles by remember { mutableStateOf(0) }
     var timeRemaining by remember { mutableStateOf(10) }
     var gameActive by remember { mutableStateOf(true) }
@@ -79,7 +77,7 @@ fun MovimientoGameScreen(navController: NavHostController) {
                 Spacer(modifier = Modifier.height(24.dp))
 
                 Text(
-                    text = strings.getString(AppStrings.MOVIMIENTO_TITULO),
+                    context.getString(R.string.TituloDeporte),
                     style = MaterialTheme.typography.headlineMedium,
                     textAlign = TextAlign.Center
                 )
@@ -87,7 +85,7 @@ fun MovimientoGameScreen(navController: NavHostController) {
                 Spacer(modifier = Modifier.height(16.dp))
 
                 Text(
-                    text = strings.getString(AppStrings.MOVIMIENTO_INSTRUCCION),
+                    context.getString(R.string.TextoMarcaGol),
                     style = MaterialTheme.typography.bodyMedium,
                     textAlign = TextAlign.Center
                 )
@@ -95,7 +93,7 @@ fun MovimientoGameScreen(navController: NavHostController) {
                 Spacer(modifier = Modifier.height(16.dp))
 
                 Text(
-                    text = "Goles: $goles",
+                    context.getString(R.string.BotonAnotaGol) + ": $goles",
                     style = MaterialTheme.typography.displaySmall
                 )
 
@@ -112,13 +110,13 @@ fun MovimientoGameScreen(navController: NavHostController) {
                             contentDescription = "Gol",
                             modifier = Modifier.size(40.dp)
                         )
-                        Text("GOL")
+                     Text(text = context.getString(R.string.TextoGoles))
                     }
                 }
             }
 
             Button(onClick = { navController.popBackStack() }) {
-                Text("Salir")
+               Text(text = context.getString(R.string.BotonVolver))
             }
         }
     }

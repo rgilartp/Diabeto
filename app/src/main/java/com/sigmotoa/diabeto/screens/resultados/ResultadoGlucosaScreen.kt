@@ -18,31 +18,38 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import com.sigmotoa.diabeto.R
-import com.sigmotoa.diabeto.providers.StringProvider
-import com.sigmotoa.diabeto.constants.AppStrings
 
 @Composable
 fun ResultadoGlucosaScreen(
     navController: NavHostController,
-    nivel: String,
     glucosaValue: Int
 ) {
     val context = LocalContext.current
-    val strings = StringProvider(context)
 
-    val mensaje = when (nivel) {
-        "normal" -> strings.getString(AppStrings.GLUCOSA_RESULTADO_NORMAL)
-        "elevada" -> strings.getString(AppStrings.GLUCOSA_RESULTADO_ELEVADA)
-        else -> strings.getString(AppStrings.GLUCOSA_RESULTADO_ALTA)
+    // *** CLASIFICACIÓN DEFINITIVA ***
+    val mensaje = when {
+        glucosaValue in 70..140 ->
+            context.getString(R.string.TextoGlucosaBuena)
+
+        glucosaValue in 141..180 ->
+            context.getString(R.string.TextoGlucosaAlta)
+
+        glucosaValue >= 181 ->
+            context.getString(R.string.TextoGlucosaMuyAlta)
+
+        else ->
+            context.getString(R.string.TextoGlucosaAlta)
     }
 
-    val imagen = when (nivel) {
-        "normal" -> R.drawable.ic_resultado_glucosa_bien
-        "elevada" -> R.drawable.ic_resultado_glucosa_alta
+    // *** IMAGEN SEGÚN RANGO ***
+    val imagen = when {
+        glucosaValue in 70..140 -> R.drawable.ic_resultado_glucosa_bien
+        glucosaValue in 141..180 -> R.drawable.ic_resultado_glucosa_alta
         else -> R.drawable.ic_resultado_glucosa_elevada
     }
 
     Box(modifier = Modifier.fillMaxSize()) {
+
         Image(
             painter = painterResource(id = imagen),
             contentDescription = "Fondo",
@@ -59,6 +66,7 @@ fun ResultadoGlucosaScreen(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {
+
             Image(
                 painter = painterResource(id = imagen),
                 contentDescription = "Resultado",
@@ -78,7 +86,6 @@ fun ResultadoGlucosaScreen(
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            // MOSTRAR EL VALOR DE GLUCOSA
             Card(
                 modifier = Modifier.fillMaxWidth(),
                 colors = CardDefaults.cardColors(
@@ -92,7 +99,7 @@ fun ResultadoGlucosaScreen(
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Text(
-                        text = "Glucosa Medida",
+                        context.getString(R.string.BotonGlucosa),
                         style = MaterialTheme.typography.bodyMedium
                     )
                     Spacer(modifier = Modifier.height(8.dp))
@@ -107,13 +114,13 @@ fun ResultadoGlucosaScreen(
             Spacer(modifier = Modifier.height(32.dp))
 
             Button(onClick = { navController.navigate("menu") }) {
-                Text(strings.getString(AppStrings.BOTON_INICIO))
+                Text(text = context.getString(R.string.BotonInicio))
             }
 
             Spacer(modifier = Modifier.height(8.dp))
 
             TextButton(onClick = { navController.navigate("glucosa") }) {
-                Text(strings.getString(AppStrings.BOTON_INTENTAR))
+                Text(text = context.getString(R.string.BotonIntentaloNuevamente))
             }
         }
     }

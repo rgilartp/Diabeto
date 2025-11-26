@@ -31,19 +31,22 @@ fun NavigationGraph() {
             composable("info_movimiento") { InfoMovimientoScreen(navController) }
 
             composable("tension") { TensionGameScreen(navController) }
-            composable("glucosa") { GlucosaGameScreen(navController) }
+            composable(route = "glucosa") {GlucosaGameScreen(navController) }
             composable("plato") { PlatoSaludableScreen(navController) }
             composable("movimiento") { MovimientoGameScreen(navController) }
 
-            composable("resultado_tension/{resultado}") { backStackEntry ->
-                val resultado = backStackEntry.arguments?.getString("resultado") ?: "normal"
-                ResultadoTensionScreen(navController, resultado)
+            composable("resultado_tension/{presion}") { backStackEntry ->
+                val presion = backStackEntry.arguments?.getString("presion")?.toIntOrNull() ?: 100
+                ResultadoTensionScreen(navController, presion)
             }
-            composable("resultado_glucosa/{nivel}/{glucosaValue}") { backStackEntry ->
-                val nivel = backStackEntry.arguments?.getString("nivel") ?: "normal"
-                val glucosaValue = backStackEntry.arguments?.getString("glucosaValue")?.toIntOrNull() ?: 100
-                ResultadoGlucosaScreen(navController, nivel, glucosaValue)
+            composable("resultado_glucosa/{valor}") { backStackEntry ->
+                val valor = backStackEntry.arguments?.getString("valor")?.toInt() ?: 0
+                ResultadoGlucosaScreen(
+                    navController = navController,
+                    glucosaValue = valor
+                )
             }
+
             composable("resultado_plato/{errores}") { backStackEntry ->
                 val errores = backStackEntry.arguments?.getString("errores")?.toIntOrNull() ?: 0
                 ResultadoPlatoScreen(navController, errores)

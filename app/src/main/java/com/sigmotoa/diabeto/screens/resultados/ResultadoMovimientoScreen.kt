@@ -17,17 +17,13 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import com.sigmotoa.diabeto.R
-import com.sigmotoa.diabeto.providers.StringProvider
-import com.sigmotoa.diabeto.constants.AppStrings
-
 @Composable
 fun ResultadoMovimientoScreen(navController: NavHostController, goles: Int) {
     val context = LocalContext.current
-    val strings = StringProvider(context)
     val mensaje = when {
-        goles < 30 -> strings.getString(AppStrings.MOVIMIENTO_NO_ALCANZADO)
-        goles < 35 -> strings.getString(AppStrings.MOVIMIENTO_BUEN_TRABAJO)
-        else -> strings.getString(AppStrings.MOVIMIENTO_INCREIBLE)
+        goles < 30 -> context.getString(R.string.TextoMuyPocosGoles)
+        goles < 35 -> context.getString(R.string.TextoBuenosGoles)
+        else -> context.getString(R.string.TextoMuyBuenosGoles)
     }
 
     val imagen = when {
@@ -71,11 +67,11 @@ fun ResultadoMovimientoScreen(navController: NavHostController, goles: Int) {
             Text("Goles: $goles", style = MaterialTheme.typography.displaySmall)
             Spacer(modifier = Modifier.height(32.dp))
             Button(onClick = { navController.navigate("menu") }) {
-                Text(strings.getString(AppStrings.BOTON_INICIO))
+               Text(text =context.getString(R.string.BotonInicio) )
             }
             Spacer(modifier = Modifier.height(8.dp))
             TextButton(onClick = { navController.navigate("movimiento") }) {
-                Text(strings.getString(AppStrings.BOTON_INTENTAR))
+                Text(text = context.getString(R.string.BotonIntentaloNuevamente))
             }
         }
     }

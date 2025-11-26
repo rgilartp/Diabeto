@@ -16,15 +16,14 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import com.sigmotoa.diabeto.R
-import com.sigmotoa.diabeto.constants.AppStrings
 import com.sigmotoa.diabeto.data.AlimentosData
-import com.sigmotoa.diabeto.providers.StringProvider
+import com.sigmotoa.diabeto.model.Alimento
+
 
 @Composable
 fun PlatoSaludableScreen(navController: NavHostController) {
     val context = LocalContext.current
-    val strings = StringProvider(context)
-    val alimentos = AlimentosData.alimentosPlatoSaludable
+    val alimentos: List<Alimento> = AlimentosData.getAlimentos(context)
 
     var seleccionados by remember { mutableStateOf(setOf<Int>()) }
     var erroresContador by remember { mutableStateOf(0) }
@@ -57,12 +56,12 @@ fun PlatoSaludableScreen(navController: NavHostController) {
                     )
                     Spacer(modifier = Modifier.height(16.dp))
                     Text(
-                        text = strings.getString(AppStrings.PLATO_TITULO),
+                        text = context.getString(R.string.TituloPlatoSaludable),
                         style = MaterialTheme.typography.headlineMedium
                     )
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        text = strings.getString(AppStrings.PLATO_SUBTITULO),
+                        text = context.getString(R.string.SubTituloSeleccionaAlimentos),
                         style = MaterialTheme.typography.bodyMedium
                     )
                     Spacer(modifier = Modifier.height(16.dp))
@@ -96,14 +95,14 @@ fun PlatoSaludableScreen(navController: NavHostController) {
                             }
                         )
                     ) {
-                        Icon(
+                        Image(
                             painter = painterResource(id = alimento.imagenResId),
                             contentDescription = alimento.nombre,
                             modifier = Modifier.size(32.dp),
-                            tint = MaterialTheme.colorScheme.onPrimary
+                            contentScale = ContentScale.Crop
                         )
                         Spacer(modifier = Modifier.width(8.dp))
-                        Text(alimento.nombre)
+                        Text(text = alimento.nombre)
                     }
                 }
 
@@ -115,7 +114,7 @@ fun PlatoSaludableScreen(navController: NavHostController) {
                             navController.navigate("resultado_plato/$erroresContador")
                         }
                     ) {
-                        Text(strings.getString(AppStrings.PLATO_REVISAR))
+                        Text(text = context.getString(R.string.BotonVerResultados))
                     }
                 }
             }

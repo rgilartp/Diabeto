@@ -10,7 +10,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import com.sigmotoa.diabeto.R
@@ -18,12 +20,14 @@ import kotlin.math.sqrt
 
 @Composable
 fun GlucosaGameScreen(navController: NavHostController) {
+    val context = LocalContext.current
+
+    var glucosaValue by remember { mutableStateOf<Int?>(null) }
     var glucometroOffsetX by remember { mutableStateOf(50f) }
     var glucometroOffsetY by remember { mutableStateOf(100f) }
     val betoOffsetX = 250f
     val betoOffsetY = 250f
     var medidaTomada by remember { mutableStateOf(false) }
-    var glucosaValue by remember { mutableStateOf<Int?>(null) }
 
     Box(
         modifier = Modifier
@@ -31,12 +35,14 @@ fun GlucosaGameScreen(navController: NavHostController) {
             .background(MaterialTheme.colorScheme.background)
             .pointerInput(Unit) {
                 detectDragGestures { change, dragAmount ->
-                    glucometroOffsetX = (glucometroOffsetX + dragAmount.x).coerceIn(0f, 300f)
-                    glucometroOffsetY = (glucometroOffsetY + dragAmount.y).coerceIn(0f, 500f)
+                    if (!medidaTomada) {
+                        glucometroOffsetX = (glucometroOffsetX + dragAmount.x).coerceIn(0f, 300f)
+                        glucometroOffsetY = (glucometroOffsetY + dragAmount.y).coerceIn(0f, 500f)
+                    }
                 }
             }
     ) {
-        // Imagen de fondo
+        // Fondo
         Image(
             painter = painterResource(id = R.drawable.ic_beto_glucosa),
             contentDescription = "Fondo",
@@ -45,7 +51,47 @@ fun GlucosaGameScreen(navController: NavHostController) {
             alpha = 0.15f
         )
 
-        // Beto (posición fija)
+        // Título e instrucciones
+        Column(
+            modifier = Modifier
+                .align(Alignment.TopCenter)
+                .padding(16.dp)
+                .fillMaxWidth(),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Text(
+                text = context.getString(R.string.TituloChequeoGlucosa),
+                style = MaterialTheme.typography.headlineMedium,
+                textAlign = TextAlign.Center
+            )
+
+            Spacer(modifier = Modifier.height(8.dp))
+
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.secondaryContainer
+                )
+            ) {
+                Text(
+                    text = context.getString(R.string.TextoRecuerdaGlucosa),
+                    style = MaterialTheme.typography.bodyMedium,
+                    modifier = Modifier.padding(12.dp)
+                )
+            }
+        }
+
+        // Botón volver
+        Button(
+            onClick = { navController.popBackStack() },
+            modifier = Modifier
+                .align(Alignment.TopEnd)
+                .padding(16.dp)
+        ) {
+            Text(text = context.getString(R.string.BotonVolver))
+        }
+
+        // Beto dedo
         Box(
             modifier = Modifier
                 .offset(betoOffsetX.dp, betoOffsetY.dp)
@@ -59,59 +105,55 @@ fun GlucosaGameScreen(navController: NavHostController) {
             )
         }
 
-        // Glucómetro (arrastra este)
+        // Glucómetro arrastrable
         Box(
             modifier = Modifier
                 .offset(glucometroOffsetX.dp, glucometroOffsetY.dp)
                 .size(80.dp)
         ) {
-            Image(
+            Icon(
                 painter = painterResource(id = R.drawable.ic_glucometro),
                 contentDescription = "Glucómetro",
                 modifier = Modifier.fillMaxSize(),
-                contentScale = ContentScale.Crop
+                tint = MaterialTheme.colorScheme.primary
             )
         }
-        // Detección de colisión
-        LaunchedEffect(glucometroOffsetX, glucometroOffsetY) {
-            val distancia = sqrt(
-                ((glucometroOffsetX + 40) - (betoOffsetX + 50)).let { it * it } +
-                        ((glucometroOffsetY + 40) - (betoOffsetY + 50)).let { it * it }
-            )
 
-            if (distancia < 120f && !medidaTomada) {
-                medidaTomada = true
-                glucosaValue = (70..240).random()
+        // Detectar cercanía y generar resultado
+        LaunchedEffect(glucometroOffsetX, glucometroOffsetY) {
+            if (!medidaTomada) {
+                val distancia = sqrt(
+                    ((glucometroOffsetX + 40) - (betoOffsetX + 50)).let { it * it } +
+                            ((glucometroOffsetY + 40) - (betoOffsetY + 50)).let { it * it }
+                )
+
+                if (distancia < 120f) {
+                    medidaTomada = true
+                    glucosaValue = (70..400).random()
+                }
             }
         }
 
-        // Botón Ver Resultado (cuando se toma la muestra)
+        // Botón ver resultado
         if (medidaTomada && glucosaValue != null) {
             Button(
                 onClick = {
-                    val nivel = when (glucosaValue!!) {
-                        in 70..140 -> "normal"
-                        in 141..180 -> "elevada"
-                        else -> "alta"
-                    }
-                    navController.navigate("resultado_glucosa/$nivel/${glucosaValue!!}")
+                    navController.navigate("resultado_glucosa/${glucosaValue!!}")
                 },
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
                     .padding(16.dp)
+                    .fillMaxWidth(0.8f)
             ) {
-                Text("Ver Resultado (${glucosaValue!!} mg/dL)")
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Text(text = context.getString(R.string.BotonVerResultados))
+                    Text(
+                        text = "${glucosaValue!!} mg/dL",
+                        style = MaterialTheme.typography.titleMedium
+                    )
+                }
             }
-        }
-
-        // Botón Salir (arriba a la derecha para no tapar)
-        Button(
-            onClick = { navController.popBackStack() },
-            modifier = Modifier
-                .align(Alignment.TopEnd)
-                .padding(16.dp)
-        ) {
-            Text("Salir")
         }
     }
 }
+
