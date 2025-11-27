@@ -60,10 +60,10 @@ fun NavigationGraph() {
                 .padding(16.dp)
         )
 
-        // Botón de Mute en la esquina superior derecha
+        // Botón de Mute en la esquina superior IZQUIERDA
         MuteButton(
             modifier = Modifier
-                .align(Alignment.TopEnd)
+                .align(Alignment.TopStart)  // ← Cambiado de TopEnd a TopStart
                 .padding(16.dp)
         )
     }
