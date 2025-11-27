@@ -19,11 +19,11 @@
     <string name="NombreFabiolaTEC" translatable="false">Fabiola Márquez</string>
     <string name="CorreoFabiolaTEC" translatable="false">A01722393@tec.mx</string>
     <string name="NombreMatiasTEC" translatable="false">Matías Torrico</string>
-    <string name="CorreoMatiasTEC" translatable="false">FALTA</string>
+    <string name="CorreoMatiasTEC" translatable="false">A00836474@tec.mx</string>
     <string name="NombreMariaTEC" translatable="false">María Mansilla</string>
     <string name="CorreoMariaTEC" translatable="false">a00837289@tec.mx</string>
     <string name="NombreNataliaTEC" translatable="false">Natalia Kooper</string>
-    <string name="CorreoNataliaTEC" translatable="false">FALTA</string>
+    <string name="CorreoNataliaTEC" translatable="false">nataliakopper@gmail.com</string>
     <string name="NombreRodigoTEC" translatable="false">Rodrigo Gaytán</string>
     <string name="CorreoRodigoTEC" translatable="false">A00837376@tec.mx</string>
     <string name="NombreDanielTEC" translatable="false">Daniel Nolasco</string>
@@ -51,10 +51,11 @@
     <string name="NombreSergioCOL" translatable="false">Sergio Galvis UCAT</string>
     <string name="CorreoSergioCOL" translatable="false">sigalvis@ucatolica.edu.co</string>
     <string name="NombreNancyTEC" translatable="false">Nancy Segura TEC</string>
-    <string name="CorreoNancyTEC" translatable="false">FALTA</string>
+    <string name="CorreoNancyTEC" translatable="false">nsegura@tec.mx</string>
     <string name="NombreMariaFL" translatable="false">María Mecias UFL</string>
-    <string name="CorreoMariaFL" translatable="false">FALTA</string>
-
+    <string name="CorreoMariaFL" translatable="false">mlaura.mecias@ufl.edu</string>
+    <string name="NombreJoseTEC" translatable="false">José Hinojosa TEC</string>
+    <string name="CorreoJoseTEC" translatable="false">jhinojosa@tec.mx</string>
 
     <string name="TextoIntroduccion">¡Hola! Soy Beto el riñon🩷 Tengo diabetes tipo 1 y necesito aprender a cuidarme. ¿Me acompañas para aprender juntos y mantener mis riñoncitos felices?</string>
     <string name="BotonMiniJuegos">Minijuegos</string>

@@ -7,6 +7,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -16,7 +17,9 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
+import audio.AudioManager
 import com.sigmotoa.diabeto.R
+
 @Composable
 fun ResultadoMovimientoScreen(navController: NavHostController, goles: Int) {
     val context = LocalContext.current
@@ -30,6 +33,15 @@ fun ResultadoMovimientoScreen(navController: NavHostController, goles: Int) {
         goles < 30 -> R.drawable.ic_resultado_movimiento_mal
         goles < 35 -> R.drawable.ic_resultado_movimiento_bien
         else -> R.drawable.ic_resultado_movimiento_increible
+    }
+
+    // Reproducir sonido según el resultado
+    LaunchedEffect(Unit) {
+        when {
+            goles >= 35 -> AudioManager.playGolSound(context)  // Mejor resultado = gol
+            goles >= 30 -> AudioManager.playMagicSound(context)  // Bueno
+            else -> AudioManager.playBadSound(context)  // Malo
+        }
     }
 
     Box(modifier = Modifier.fillMaxSize()) {
@@ -67,7 +79,7 @@ fun ResultadoMovimientoScreen(navController: NavHostController, goles: Int) {
             Text("Goles: $goles", style = MaterialTheme.typography.displaySmall)
             Spacer(modifier = Modifier.height(32.dp))
             Button(onClick = { navController.navigate("menu") }) {
-               Text(text =context.getString(R.string.BotonInicio) )
+                Text(text =context.getString(R.string.BotonInicio) )
             }
             Spacer(modifier = Modifier.height(8.dp))
             TextButton(onClick = { navController.navigate("movimiento") }) {

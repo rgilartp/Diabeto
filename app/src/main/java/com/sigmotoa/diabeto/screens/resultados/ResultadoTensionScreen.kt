@@ -7,6 +7,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -17,6 +18,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
+import audio.AudioManager
 import com.sigmotoa.diabeto.R
 
 
@@ -42,6 +44,14 @@ fun ResultadoTensionScreen(navController: NavHostController, presion: Int) {
             context.getString(R.string.TextoPresionBuena),
             R.drawable.ic_resultado_tension_bien
         )
+    }
+
+    // Reproducir sonido según el resultado
+    LaunchedEffect(Unit) {
+        when (nivel) {
+            "normal" -> AudioManager.playMagicSound(context)
+            else -> AudioManager.playBadSound(context)
+        }
     }
 
     Box(modifier = Modifier.fillMaxSize()) {

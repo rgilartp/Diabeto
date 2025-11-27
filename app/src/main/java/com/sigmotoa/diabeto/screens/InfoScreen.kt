@@ -14,8 +14,8 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
+import audio.AudioManager
 import com.sigmotoa.diabeto.R
-
 
 @Composable
 fun InfoScreen(navController: NavHostController) {
@@ -65,7 +65,10 @@ fun InfoScreen(navController: NavHostController) {
             Spacer(modifier = Modifier.height(32.dp))
 
             Button(
-                onClick = { navController.navigate("menu") },
+                onClick = {
+                    AudioManager.playButtonSound(context)
+                    navController.navigate("menu")
+                },
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text(text = context.getString(R.string.BotonMiniJuegos))
@@ -74,10 +77,13 @@ fun InfoScreen(navController: NavHostController) {
             Spacer(modifier = Modifier.height(16.dp))
 
             OutlinedButton(
-                onClick = { navController.navigate("creditos") },
+                onClick = {
+                    AudioManager.playButtonSound(context)
+                    navController.navigate("creditos")
+                },
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Text(text = context.getString(R.string.BotonCreditos) )
+                Text(text = context.getString(R.string.BotonCreditos))
             }
         }
     }

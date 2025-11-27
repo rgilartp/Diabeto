@@ -7,6 +7,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -16,6 +17,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
+import audio.AudioManager
 import com.sigmotoa.diabeto.R
 
 
@@ -33,6 +35,14 @@ fun ResultadoPlatoScreen(navController: NavHostController, errores: Int) {
         errores > 3 -> R.drawable.ic_resultado_plato_mal
         errores > 0 -> R.drawable.ic_resultado_plato_casi
         else -> R.drawable.ic_resultado_plato_bien
+    }
+
+    // Reproducir sonido según el resultado
+    LaunchedEffect(Unit) {
+        when {
+            errores == 0 -> AudioManager.playMagicSound(context)
+            else -> AudioManager.playBadSound(context)
+        }
     }
 
     Box(modifier = Modifier.fillMaxSize()) {
@@ -74,7 +84,7 @@ fun ResultadoPlatoScreen(navController: NavHostController, errores: Int) {
             }
             Spacer(modifier = Modifier.height(8.dp))
             TextButton(onClick = { navController.navigate("plato") }) {
-               Text(text = context.getString(R.string.BotonIntentaloNuevamente))
+                Text(text = context.getString(R.string.BotonIntentaloNuevamente))
             }
         }
     }

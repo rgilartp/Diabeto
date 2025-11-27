@@ -101,7 +101,7 @@ fun CreditosScreen(navController: NavHostController) {
             PersonCard(
                 nombre = context.getString(R.string.NombreMatiasTEC),
                 correo = context.getString(R.string.CorreoMatiasTEC),
-                fotoResId = R.drawable.ic_resultado_plato_mal
+                fotoResId = R.drawable.foto_matias
             )
             PersonCard(
                 nombre = context.getString(R.string.NombreMariaTEC),
@@ -111,7 +111,7 @@ fun CreditosScreen(navController: NavHostController) {
             PersonCard(
                 nombre = context.getString(R.string.NombreNataliaTEC),
                 correo = context.getString(R.string.CorreoNataliaTEC),
-                fotoResId = R.drawable.ic_resultado_plato_mal
+                fotoResId = R.drawable.foto_natalia
             )
             PersonCard(
                 nombre = context.getString(R.string.NombreRodigoTEC),
@@ -190,17 +190,22 @@ fun CreditosScreen(navController: NavHostController) {
             PersonCard(
                 nombre = context.getString(R.string.NombreSergioCOL),
                 correo = context.getString(R.string.CorreoSergioCOL),
-                fotoResId = R.drawable.ic_resultado_plato_mal
+                fotoResId = R.drawable.foto_sergio
             )
             PersonCard(
                 nombre = context.getString(R.string.NombreNancyTEC),
                 correo = context.getString(R.string.CorreoNancyTEC),
-                fotoResId = R.drawable.ic_resultado_plato_mal
+                fotoResId = R.drawable.foto_nancy
+            )
+            PersonCard(
+                nombre = context.getString(R.string.NombreJoseTEC),
+                correo = context.getString(R.string.CorreoJoseTEC),
+                fotoResId = R.drawable.foto_jose
             )
             PersonCard(
                 nombre = context.getString(R.string.NombreMariaFL),
                 correo = context.getString(R.string.CorreoMariaFL),
-                fotoResId = R.drawable.ic_resultado_plato_mal
+                fotoResId = R.drawable.foto_maria
             )
 
             Spacer(modifier = Modifier.height(32.dp))
