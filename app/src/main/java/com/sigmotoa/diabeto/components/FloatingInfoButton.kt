@@ -16,6 +16,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
+import audio.AudioManager
 import com.sigmotoa.diabeto.R
 
 @Composable
@@ -27,7 +28,10 @@ fun FloatingInfoButton(modifier: Modifier = Modifier) {
 
         // ---------- BOTÓN ----------
         FloatingActionButton(
-            onClick = { mostrarDialogo = true }
+            onClick = {
+                AudioManager.playMagicSound(context) // ← AGREGAR ESTA LÍNEA
+                mostrarDialogo = true
+            }
         ) {
             Text("💡", style = MaterialTheme.typography.headlineMedium)
         }
@@ -48,11 +52,11 @@ fun FloatingInfoButton(modifier: Modifier = Modifier) {
 
                         // ----- IMAGEN DE FONDO -----
                         Image(
-                            painter = painterResource(id = R.drawable.ic_fondo_info), // ← CAMBIAR AQUÍ
+                            painter = painterResource(id = R.drawable.ic_fondo_info),
                             contentDescription = "Fondo datos curiosos",
                             modifier = Modifier.fillMaxSize(),
                             contentScale = ContentScale.Crop,
-                            alpha = 0.25f // Transparencia para leer bien el texto
+                            alpha = 0.25f
                         )
 
                         // ----- CONTENIDO ENCIMA -----
