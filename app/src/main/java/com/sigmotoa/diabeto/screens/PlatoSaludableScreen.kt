@@ -15,6 +15,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
+import audio.AudioManager
 import com.sigmotoa.diabeto.R
 import com.sigmotoa.diabeto.data.AlimentosData
 import com.sigmotoa.diabeto.model.Alimento
@@ -72,6 +73,7 @@ fun PlatoSaludableScreen(navController: NavHostController) {
 
                     Button(
                         onClick = {
+                            AudioManager.playFoodSound(context) //SONIDO
                             if (seleccionado) {
                                 seleccionados = seleccionados - alimento.id
                                 if (!alimento.esSaludable) {

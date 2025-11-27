@@ -11,6 +11,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.sigmotoa.diabeto.components.FloatingInfoButton
+import com.sigmotoa.diabeto.components.MuteButton
 import com.sigmotoa.diabeto.screens.*
 import com.sigmotoa.diabeto.screens.info.*
 
@@ -41,12 +42,8 @@ fun NavigationGraph() {
             }
             composable("resultado_glucosa/{valor}") { backStackEntry ->
                 val valor = backStackEntry.arguments?.getString("valor")?.toInt() ?: 0
-                ResultadoGlucosaScreen(
-                    navController = navController,
-                    glucosaValue = valor
-                )
+                ResultadoGlucosaScreen(navController = navController, glucosaValue = valor)
             }
-
             composable("resultado_plato/{errores}") { backStackEntry ->
                 val errores = backStackEntry.arguments?.getString("errores")?.toIntOrNull() ?: 0
                 ResultadoPlatoScreen(navController, errores)
@@ -60,6 +57,13 @@ fun NavigationGraph() {
         FloatingInfoButton(
             modifier = Modifier
                 .align(Alignment.BottomEnd)
+                .padding(16.dp)
+        )
+
+        // Botón de Mute en la esquina superior derecha
+        MuteButton(
+            modifier = Modifier
+                .align(Alignment.TopEnd)
                 .padding(16.dp)
         )
     }

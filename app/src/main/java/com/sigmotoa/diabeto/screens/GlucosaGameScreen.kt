@@ -15,6 +15,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
+import audio.AudioManager
 import com.sigmotoa.diabeto.R
 import kotlin.math.sqrt
 
@@ -130,6 +131,7 @@ fun GlucosaGameScreen(navController: NavHostController) {
                 if (distancia < 120f) {
                     medidaTomada = true
                     glucosaValue = (70..400).random()
+                    AudioManager.playBloodSound(context)//SONIDO
                 }
             }
         }

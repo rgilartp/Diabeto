@@ -7,6 +7,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -15,41 +16,41 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
+import audio.AudioManager
 import com.sigmotoa.diabeto.R
 
 @Composable
-fun ResultadoGlucosaScreen(
-    navController: NavHostController,
-    glucosaValue: Int
-) {
+fun ResultadoGlucosaScreen(navController: NavHostController, glucosaValue: Int) {
     val context = LocalContext.current
 
-    // *** CLASIFICACIÓN DEFINITIVA ***
-    val mensaje = when {
-        glucosaValue in 70..140 ->
-            context.getString(R.string.TextoGlucosaBuena)
-
-        glucosaValue in 141..180 ->
-            context.getString(R.string.TextoGlucosaAlta)
-
-        glucosaValue >= 181 ->
-            context.getString(R.string.TextoGlucosaMuyAlta)
-
-        else ->
-            context.getString(R.string.TextoGlucosaAlta)
+    val (nivel, mensaje, imagen) = when {
+        glucosaValue > 180 -> Triple(
+            "alta",
+            context.getString(R.string.TextoGlucosaMuyAlta),
+            R.drawable.ic_resultado_glucosa_elevada
+        )
+        glucosaValue > 140 -> Triple(
+            "pre-alta",
+            context.getString(R.string.TextoGlucosaAlta),
+            R.drawable.ic_resultado_glucosa_alta
+        )
+        else -> Triple(
+            "normal",
+            context.getString(R.string.TextoGlucosaBuena),
+            R.drawable.ic_resultado_glucosa_bien
+        )
     }
 
-    // *** IMAGEN SEGÚN RANGO ***
-    val imagen = when {
-        glucosaValue in 70..140 -> R.drawable.ic_resultado_glucosa_bien
-        glucosaValue in 141..180 -> R.drawable.ic_resultado_glucosa_alta
-        else -> R.drawable.ic_resultado_glucosa_elevada
+    // Reproducir sonido según el resultado
+    LaunchedEffect(Unit) {
+        when (nivel) {
+            "normal" -> AudioManager.playMagicSound(context)
+            else -> AudioManager.playBadSound(context)
+        }
     }
 
     Box(modifier = Modifier.fillMaxSize()) {
-
         Image(
             painter = painterResource(id = imagen),
             contentDescription = "Fondo",
@@ -66,7 +67,6 @@ fun ResultadoGlucosaScreen(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {
-
             Image(
                 painter = painterResource(id = imagen),
                 contentDescription = "Resultado",
@@ -77,14 +77,6 @@ fun ResultadoGlucosaScreen(
             )
 
             Spacer(modifier = Modifier.height(24.dp))
-
-            Text(
-                text = mensaje,
-                style = MaterialTheme.typography.headlineMedium,
-                textAlign = TextAlign.Center
-            )
-
-            Spacer(modifier = Modifier.height(16.dp))
 
             Card(
                 modifier = Modifier.fillMaxWidth(),
@@ -99,28 +91,36 @@ fun ResultadoGlucosaScreen(
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Text(
-                        context.getString(R.string.BotonGlucosa),
+                        text = "Glucosa",
                         style = MaterialTheme.typography.bodyMedium
                     )
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
                         text = "$glucosaValue mg/dL",
-                        style = MaterialTheme.typography.headlineLarge.copy(fontSize = 40.sp),
+                        style = MaterialTheme.typography.displaySmall,
                         color = MaterialTheme.colorScheme.primary
                     )
                 }
             }
 
+            Spacer(modifier = Modifier.height(24.dp))
+
+            Text(
+                text = mensaje,
+                style = MaterialTheme.typography.headlineMedium,
+                textAlign = TextAlign.Center
+            )
+
             Spacer(modifier = Modifier.height(32.dp))
 
             Button(onClick = { navController.navigate("menu") }) {
-                Text(text = context.getString(R.string.BotonInicio))
+                Text(context.getString(R.string.BotonInicio))
             }
 
             Spacer(modifier = Modifier.height(8.dp))
 
-            TextButton(onClick = { navController.navigate("glucosa") }) {
-                Text(text = context.getString(R.string.BotonIntentaloNuevamente))
+            TextButton(onClick = { navController.navigate("info_glucosa") }) {
+                Text(context.getString(R.string.BotonIntentaloNuevamente))
             }
         }
     }

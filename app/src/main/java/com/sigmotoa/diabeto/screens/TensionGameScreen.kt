@@ -15,6 +15,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
+import audio.AudioManager
 import com.sigmotoa.diabeto.R
 import kotlin.random.Random
 
@@ -122,6 +123,7 @@ fun TensionGameScreen(navController: NavHostController) {
                 Button(
                     onClick = {
                         if (gameActive) {
+                            AudioManager.playInflarSound(context) // SONIDO
                             presion = (presion + Random.nextInt(-10, 11)).coerceIn(60, 140)
                         }
                     },
