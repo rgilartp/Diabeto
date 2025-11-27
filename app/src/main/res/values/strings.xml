@@ -5,35 +5,56 @@
 
     <string name="BotonCreditos">Creditos</string>
     <string name="TituloCreditos">CREDITOS</string>
-    <string name="TituloDesarrolladores">Desarrolladores</string>
+    <string name="TituloDesarrolladores">Desarrolladores UCAT</string>
     <string name="NombreJulianDEV" translatable="false">Julián Cuadros</string>
+    <string name="CorreoJulianDEV" translatable="false">jacuadros39@ucatolica.edu.co</string>
     <string name="NombreDayannaDEV" translatable="false">Dayanna Varón</string>
+    <string name="CorreoDayannaDEV" translatable="false">dlvaron77@ucatolica.edu.co</string>
     <string name="NombreRodolfoDEV" translatable="false">Rodolfo Gilart</string>
+    <string name="CorreoRodolfoDEV" translatable="false">ragilart45@ucatolica.edu.co</string>
     <string name="NombreCatalinaDEV" translatable="false">Catalina Riveros</string>
+    <string name="CorreoCatalinaDEV" translatable="false">lcriveros65@ucatolica.edu.co</string>
 
-    <string name="TituloAsociados">Asociados</string>
+    <string name="TituloAsociados">Asociados TEC</string>
     <string name="NombreFabiolaTEC" translatable="false">Fabiola Márquez</string>
+    <string name="CorreoFabiolaTEC" translatable="false">A01722393@tec.mx</string>
     <string name="NombreMatiasTEC" translatable="false">Matías Torrico</string>
+    <string name="CorreoMatiasTEC" translatable="false">FALTA</string>
     <string name="NombreMariaTEC" translatable="false">María Mansilla</string>
+    <string name="CorreoMariaTEC" translatable="false">a00837289@tec.mx</string>
     <string name="NombreNataliaTEC" translatable="false">Natalia Kooper</string>
+    <string name="CorreoNataliaTEC" translatable="false">FALTA</string>
     <string name="NombreRodigoTEC" translatable="false">Rodrigo Gaytán</string>
+    <string name="CorreoRodigoTEC" translatable="false">A00837376@tec.mx</string>
     <string name="NombreDanielTEC" translatable="false">Daniel Nolasco</string>
+    <string name="CorreoDanielTEC" translatable="false">A01285378@tec.mx</string>
     <string name="NombreDavidTEC" translatable="false">David Parra</string>
+    <string name="CorreoDavidTEC" translatable="false">a01285729@tec.mx</string>
     <string name="NombreManuelTEC" translatable="false">Manuel Carreras</string>
+    <string name="CorreoManuelTEC" translatable="false">A01383669@tec.mx</string>
     <string name="NombreIvanTEC" translatable="false">Ivan Reyes</string>
+    <string name="CorreoIvanTEC" translatable="false">A00836859@tec.mx</string>
     <string name="NombreOscarTEC" translatable="false">Oscar González</string>
+    <string name="CorreoOscarTEC" translatable="false">a01769193@tec.mx</string>
 
-
-    <string name="TituloConsultores">Consultores</string>
+    <string name="TituloConsultores">Consultores UFL</string>
     <string name="NombreAlyssaFL" translatable="false">Alyssa Guzman</string>
+    <string name="CorreoAlyssaFL" translatable="false">aguzman1@ufl.edu</string>
     <string name="NombreAdrianaFL" translatable="false">Adriana Lopez</string>
+    <string name="CorreoAdrianaFL" translatable="false">Alopezgarcia1@ufl.edu</string>
     <string name="NombreAnnaFL" translatable="false">Anna Adams</string>
+    <string name="CorreoAnnaFL" translatable="false">anna.adams@ufl.edu</string>
     <string name="NombreLeeFL" translatable="false">Lee Ramos</string>
+    <string name="CorreoLeeFL" translatable="false">lramosrosado@ufl.edu</string>
 
     <string name="TituloTutores">Tutores</string>
-    <string name="NombreSergioCOL" translatable="false">Sergio Galvis</string>
-    <string name="NombreNancyTEC" translatable="false">Nancy Segura</string>
-    <string name="NombreMariaFL" translatable="false">María Mecias</string>
+    <string name="NombreSergioCOL" translatable="false">Sergio Galvis UCAT</string>
+    <string name="CorreoSergioCOL" translatable="false">sigalvis@ucatolica.edu.co</string>
+    <string name="NombreNancyTEC" translatable="false">Nancy Segura TEC</string>
+    <string name="CorreoNancyTEC" translatable="false">FALTA</string>
+    <string name="NombreMariaFL" translatable="false">María Mecias UFL</string>
+    <string name="CorreoMariaFL" translatable="false">FALTA</string>
+
 
     <string name="TextoIntroduccion">¡Hola! Soy Beto el riñon🩷 Tengo diabetes tipo 1 y necesito aprender a cuidarme. ¿Me acompañas para aprender juntos y mantener mis riñoncitos felices?</string>
     <string name="BotonMiniJuegos">Minijuegos</string>
