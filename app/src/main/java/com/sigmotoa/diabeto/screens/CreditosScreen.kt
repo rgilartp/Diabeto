@@ -205,7 +205,7 @@ fun CreditosScreen(navController: NavHostController) {
             PersonCard(
                 nombre = context.getString(R.string.NombreMariaFL),
                 correo = context.getString(R.string.CorreoMariaFL),
-                fotoResId = R.drawable.foto_maria
+                fotoResId = R.drawable.foto_mecias
             )
 
             Spacer(modifier = Modifier.height(32.dp))

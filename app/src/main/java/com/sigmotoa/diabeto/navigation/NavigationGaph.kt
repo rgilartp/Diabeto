@@ -36,9 +36,10 @@ fun NavigationGraph() {
             composable("plato") { PlatoSaludableScreen(navController) }
             composable("movimiento") { MovimientoGameScreen(navController) }
 
-            composable("resultado_tension/{presion}") { backStackEntry ->
-                val presion = backStackEntry.arguments?.getString("presion")?.toIntOrNull() ?: 100
-                ResultadoTensionScreen(navController, presion)
+            composable("resultado_tension/{sistolica}/{diastolica}") { backStackEntry ->
+                val sistolica = backStackEntry.arguments?.getString("sistolica")?.toIntOrNull() ?: 100
+                val diastolica = backStackEntry.arguments?.getString("diastolica")?.toIntOrNull() ?: 70
+                ResultadoTensionScreen(navController, sistolica, diastolica)
             }
             composable("resultado_glucosa/{valor}") { backStackEntry ->
                 val valor = backStackEntry.arguments?.getString("valor")?.toInt() ?: 0
