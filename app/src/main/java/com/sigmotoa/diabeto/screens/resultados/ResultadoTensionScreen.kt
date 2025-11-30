@@ -14,6 +14,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -21,28 +22,43 @@ import androidx.navigation.NavHostController
 import audio.AudioManager
 import com.sigmotoa.diabeto.R
 
-
 @Composable
-fun ResultadoTensionScreen(navController: NavHostController, presion: Int) {
+fun ResultadoTensionScreen(
+    navController: NavHostController,
+    sistolica: Int,
+    diastolica: Int
+) {
     val context = LocalContext.current
 
+    // Evaluar ambas presiones
+    val resultadoSistolica = when {
+        sistolica < 90 -> "baja"
+        sistolica in 90..120 -> "normal"
+        else -> "alta"
+    }
 
-    // Determinar el nivel según el valor de presión
+    val resultadoDiastolica = when {
+        diastolica < 60 -> "baja"
+        diastolica in 60..90 -> "normal"
+        else -> "alta"
+    }
+
+    // Determinar resultado general
     val (nivel, mensaje, imagen) = when {
-        presion > 120 -> Triple(
-            "alto",
-            context.getString(R.string.TextoPresionMuyAlta),
-            R.drawable.ic_resultado_tension_superalta
-        )
-        presion < 90 -> Triple(
-            "bajo",
-            context.getString(R.string.TextoPresionBaja),
-            R.drawable.ic_resultado_tension_bajo
-        )
-        else -> Triple(
+        resultadoSistolica == "normal" && resultadoDiastolica == "normal" -> Triple(
             "normal",
             context.getString(R.string.TextoPresionBuena),
             R.drawable.ic_resultado_tension_bien
+        )
+        resultadoSistolica == "alta" || resultadoDiastolica == "alta" -> Triple(
+            "alta",
+            context.getString(R.string.TextoPresionMuyAlta),
+            R.drawable.ic_resultado_tension_superalta
+        )
+        else -> Triple(
+            "baja",
+            context.getString(R.string.TextoPresionBaja),
+            R.drawable.ic_resultado_tension_bajo
         )
     }
 
@@ -82,7 +98,7 @@ fun ResultadoTensionScreen(navController: NavHostController, presion: Int) {
 
             Spacer(modifier = Modifier.height(24.dp))
 
-            // MOSTRAR EL VALOR DE PRESIÓN
+            // Card con AMBOS valores
             Card(
                 modifier = Modifier.fillMaxWidth(),
                 colors = CardDefaults.cardColors(
@@ -96,15 +112,49 @@ fun ResultadoTensionScreen(navController: NavHostController, presion: Int) {
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Text(
-                        text = "Presión Arterial",
-                        style = MaterialTheme.typography.bodyMedium
+                        text = context.getString(R.string.TituloPresionArterial),
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold
                     )
+                    Spacer(modifier = Modifier.height(12.dp))
+
+                    // Sistólica
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = context.getString(R.string.TextoPresionSistolica) + ":",
+                            style = MaterialTheme.typography.bodyLarge
+                        )
+                        Text(
+                            text = "$sistolica mmHg",
+                            style = MaterialTheme.typography.headlineMedium,
+                            color = MaterialTheme.colorScheme.primary,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+
                     Spacer(modifier = Modifier.height(8.dp))
-                    Text(
-                        text = "$presion mmHg",
-                        style = MaterialTheme.typography.headlineLarge.copy(fontSize = 40.sp),
-                        color = MaterialTheme.colorScheme.primary
-                    )
+
+                    // Diastólica
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = context.getString(R.string.TextoPresionDiastolica) + ":",
+                            style = MaterialTheme.typography.bodyLarge
+                        )
+                        Text(
+                            text = "$diastolica mmHg",
+                            style = MaterialTheme.typography.headlineMedium,
+                            color = MaterialTheme.colorScheme.primary,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
                 }
             }
 

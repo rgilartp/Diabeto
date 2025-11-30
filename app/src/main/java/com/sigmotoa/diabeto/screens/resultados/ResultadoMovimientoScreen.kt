@@ -76,7 +76,10 @@ fun ResultadoMovimientoScreen(navController: NavHostController, goles: Int) {
                 textAlign = TextAlign.Center
             )
             Spacer(modifier = Modifier.height(16.dp))
-            Text("Goles: $goles", style = MaterialTheme.typography.displaySmall)
+            Text(
+                text = context.getString(R.string.TituloGoles) + goles,
+                style = MaterialTheme.typography.displaySmall
+            )
             Spacer(modifier = Modifier.height(32.dp))
             Button(onClick = { navController.navigate("menu") }) {
                 Text(text =context.getString(R.string.BotonInicio) )

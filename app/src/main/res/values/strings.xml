@@ -67,7 +67,7 @@
 
     <string name="BotonControlPresion">Controla la presión</string>
     <string name="TituloControlPresion">JUEGO DE CONTROLAR LA PRESIÓN</string>
-    <string name="TextoControlaPresion">La presión arterial es la fuerza con la que la sangre viaja por tu cuerpo 💓 Se mide asi: 90 - 120: ¡Esta perfecta! +120: ¡Cuidado tienes la presion muy alta! -80: ¡Cuidado tienes la presion muy baja! Cuando la presión sube mucho, el corazón trabaja extra y los riñones se cansan. ¡Ayúdame a mantenerla en el nivel correcto!</string>
+    <string name="TextoControlaPresion">La presión arterial es la fuerza con la que la sangre viaja por tu cuerpo 💓 Se mide con dos números: sistólica / diastólica (ej. 120/80 mmHg). 90–120 / 60–90: ¡Está perfecta! +120 (sistólica) / +90 (diastólica): ¡Cuidado, tienes la presión muy alta! -90 (sistólica) / -60 (diastólica): ¡Cuidado, tienes la presión muy baja! Cuando sube mucho, el corazón trabaja extra y los riñones se cansan. ¡Ayúdame a mantenerla en el nivel correcto!</string>
     <string name="BotonTomarPresion">TOMAR PRESIÓN</string>
     <string name="BotonInflar">INFLAR</string>
     <string name="TextoPresionMuyAlta">❌ ¡Uy! Esta presión está muy alta 🫣 Cuando llega tan arriba, mis riñones se lastiman y me siento en peligro. Necesito que la mantengamos más bajita para estar seguro. ¡Intenta otra vez, yo confío en ti! 💕</string>
@@ -82,6 +82,7 @@
     <string name="TextoChequeoGlucosa">La glucosa es el “azúcar” que le da energía a mi cuerpo 🚀 Pero si sube demasiado y no entra en las células, se queda en la sangre y puede dañar mis riñones poco a poco. Por eso debo medirla para saber si estoy en un nivel saludable. ¡Ayúdame a revisarla correctamente!</string>
     <string name="BotonUsarGlucometro">USAR GLUCÓMETRO</string>
     <string name="TextoRecuerdaGlucosa">Recuerda:✅ Normal: 70–140 mg/dL⚠️ Pre-alta : 141–180 mg/dL❌ Alta : 181+ mg/dL</string>
+    <string name="TextoArrastraGota">Arrastra la gota 🩸 al dedo de Beto</string>
     <string name="BotonVerResultados">VER RESULTADOS</string>
     <string name="TextoGlucosaMuyAlta">❌ ¡Uy! Está muy alta 😟Cuando la glucosa sube mucho, se queda en la sangre y daña mis órganos.Necesito cuidarme para proteger mis riñones. ¡Ayúdame otra vez!</string>
     <string name="TextoGlucosaAlta">⚠️ ¡Casi!Mi glucosa está un poco alta, debo cuidarme.Si sube más, puedo lastimar mis riñones. ¡Intentemos otra vez!</string>
@@ -134,6 +135,31 @@
     <string name="DatoCurioso8">🔁 Es como “acelerador y freno”: dormir mal sube azúcar/ presión (acelera daño) y reduce reparación (freno apagado).</string>
     <string name="DatoCurioso9">🔍💤 La privación de sueño puede hacer que el cuerpo responda más lento a la insulina, empeorando el control del azúcar.</string>
     <string name="DatoCurioso10">🌡️📉 Dormir bien favorece el “descenso fisiológico nocturno” de la presión arterial, clave para proteger el riñón.</string>
+
+    <string name="TextoMedicionCompletada">✅ Medición completada</string>
+    <string name="TituloGlucosa">Glucosa</string>
+    <string name="TituloPresionArterial">Presión Arterial</string>
+    <string name="TituloGoles">Goles: </string>
+
+
+    <string name="TextoPresionSistolica">Presión Sistólica</string>
+    <string name="TextoPresionDiastolica">Presión Diastólica</string>
+    <string name="BotonDetener">DETENER</string>
+    <string name="TextoInstruccionesTension">Presiona DETENER cuando ambas presiones estén en verde</string>
+    <string name="TextoTiempoRestante">Tiempo: </string>
+
+    <string name="TextoPorteroActivo">🧤 ¡PORTERO ACTIVO! ¡NO DISPARES!</string>
+    <string name="TextoPenalizacion">-5 goles (Disparaste con portero)</string>
+    <string name="TextoDisparar">⚽ DISPARAR</string>
+
+    <string name="TextoSemaforoVerde">✅ Balance perfecto</string>
+    <string name="TextoSemaforoAmarillo">⚠️ Necesitas más variedad</string>
+    <string name="TextoSemaforoRojo">❌ Demasiados alimentos no saludables</string>
+    <string name="TextoAlimentosSeleccionados">Alimentos seleccionados: </string>
+    <string name="TextoSaludables">Saludables: </string>
+    <string name="TextoNoSaludables">No saludables: </string>
+    <string name="TextoAdvertenciaImpostor">⚠️ ¡Cuidado! Algunos alimentos parecen saludables pero no lo son</string>
+    <string name="TextoSeleccionaAlimentos">Selecciona alimentos</string>
 
 
 </resources>

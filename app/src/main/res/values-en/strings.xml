@@ -8,10 +8,10 @@
     <string name="TituloAsociados">Associates TEC</string>
     <string name="TituloConsultores">Consultants UFL</string>
     <string name="TituloTutores">Tutors</string>
-    <string name="TextoIntroduccion">Hello! I’m Beto the kidney🩷 I have type 1 diabetes and I need to learn how to take care of myself. Will you join me so we can learn together and keep my kidneys healthy?+</string>
+    <string name="TextoIntroduccion">Hello! I’m Beto the kidney🩷 I have type 1 diabetes and I need to learn how to take care of myself. Will you join me so we can learn together and keep my kidneys healthy?</string>
     <string name="BotonMiniJuegos">Minigames</string>
     <string name="BotonHospital">HOSPITAL</string>
-    <string name="TextoControlaPresion">Blood pressure is the force with which blood travels through your body 💓 Here’s how it’s measured: 80-120: Perfect! +120: Careful! your blood pressure is too high. -80: Careful! your blood pressure is too low. When blood pressure gets too high, the heart works harder and the kidneys get tired.  Help me keep it at the right level!</string>
+    <string name="TextoControlaPresion">Blood pressure is the force with which blood travels through your body 💓 It\'s measured with two numbers: systolic / diastolic (e.x. 120/80 mmHg). 90–120 / 60–90: Perfect! +120 (systolic) / +90 (diastolic): Careful — your blood pressure is too high! -90 (systolic) / -60 (diastolic): Careful — your blood pressure is too low! If it rises a lot the heart works harder and the kidneys get tired. Help me keep it in the right range!</string>
     <string name="BotonTomarPresion">TAKE BLOOD PRESSURE</string>
     <string name="BotonInflar">INFLATE</string>
     <string name="BotonInicio">HOME</string>
@@ -39,6 +39,7 @@
     <string name="TextoChequeoGlucosa">Glucose is the “sugar” that gives my body energy 🚀 But if it goes too high and doesn\'t enter the cells, it stays in the blood and can damage my kidneys little by little. That\'s why I must measure it to know if I\'m at a healthy level. Help me check it correctly!</string>
     <string name="TextoRecuerdaGlucosa">"Remember:  ✅ Normal: 70–140 mg/dL ⚠️ Elevated : 141–180 mg/dL ❌ High : 181+ mg/dL "</string>
     <string name="BotonVerResultados">SEE RESULTS</string>
+    <string name="TextoArrastraGota">Drag the drop 🩸 to Beto\'s finger</string>
     <string name="TextoGlucosaMuyAlta">❌ Oh! It\'s very high 😟 When glucose rises a lot, it stays in the blood and damages my organs. I need to take care of myself to protect my kidneys. Help me again!</string>
     <string name="TextoGlucosaAlta">⚠️ Almost! My glucose is a little high, I need to take care of myself. If it goes up more, I could hurt my kidneys. Let\'s try again!</string>
     <string name="TituloPlatoSaludable">THE HEALTHY PLATE</string>
@@ -48,7 +49,7 @@
     <string name="TextoDeporte">Moving my body helps my little kidneys stay strong and happy! 🏃‍♂️✨ Exercise improves circulation, lowers sugar, and helps control pressure. You don\'t need to run a lot: walking, dancing, or playing also count. Ready to get active with me?</string>
     <string name="BotonVamosJugar">LET´S PLAY</string>
     <string name="TextoMarcaGol">Tap the button to make a goal, reach more than 30.</string>
-    <string name="BotonAnotaGol">SCORE GOAL</string>
+    <string name="BotonAnotaGol">SCORE GOALS</string>
     <string name="TextoBuenosGoles">✅ Good job! We exercised and you helped me get stronger. Let\'s go for another one!</string>
     <string name="TextoMuyBuenosGoles">⭐ Incredible! You moved your body so much and made me very happy! That\'s how you take care of my kidneys!</string>
     <string name="TextoMuyPocosGoles">❌ Oh! This time we didn\'t make it. I need to move more to be healthy. Let\'s try again!</string>
@@ -74,4 +75,29 @@
     <string name="PapasFritas">French fries</string>
     <string name="Refresco">Soda</string>
     <string name="Dulce">Candy</string>
+
+    <string name="TextoMedicionCompletada">✅ Measurement completed</string>
+    <string name="TituloGlucosa">Glucose</string>
+    <string name="TituloPresionArterial">Blood Pressure</string>
+    <string name="TituloGoles">Goals: </string>
+
+    <string name="TextoPresionSistolica">Systolic Pressure</string>
+    <string name="TextoPresionDiastolica">Diastolic Pressure</string>
+    <string name="BotonDetener">STOP</string>
+    <string name="TextoInstruccionesTension">Press STOP when both pressures are in green</string>
+    <string name="TextoTiempoRestante">Time: </string>
+
+
+    <string name="TextoPorteroActivo">🧤 GOALKEEPER ACTIVE! DON\'T SHOOT!</string>
+    <string name="TextoPenalizacion">-5 goals (Shot with goalkeeper)</string>
+    <string name="TextoDisparar">⚽ SHOOT</string>
+
+    <string name="TextoSemaforoVerde">✅ Perfect balance</string>
+    <string name="TextoSemaforoAmarillo">⚠️ You need more variety</string>
+    <string name="TextoSemaforoRojo">❌ Too many unhealthy foods</string>
+    <string name="TextoAlimentosSeleccionados">Selected foods: </string>
+    <string name="TextoSaludables">Healthy: </string>
+    <string name="TextoNoSaludables">Unhealthy: </string>
+    <string name="TextoAdvertenciaImpostor">⚠️ Watch out! Some foods seem healthy but aren\'t</string>
+    <string name="TextoSeleccionaAlimentos">Select foods</string>
 </resources>

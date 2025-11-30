@@ -23,12 +23,13 @@ fun InfoGlucosaScreen(navController: NavHostController) {
     val context = LocalContext.current
 
     Box(modifier = Modifier.fillMaxSize()) {
+        // Fondo sin tanto difuminado
         Image(
             painter = painterResource(id = R.drawable.ic_beto_glucosa),
             contentDescription = "Fondo",
             modifier = Modifier.fillMaxSize(),
             contentScale = ContentScale.Crop,
-            alpha = 0.2f
+            alpha = 0.3f  // Más visible que antes
         )
 
         Column(
@@ -39,42 +40,62 @@ fun InfoGlucosaScreen(navController: NavHostController) {
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {
-            Image(
-                painter = painterResource(id = R.drawable.ic_beto_glucosa),
-                contentDescription = "Beto Glucosa",
-                modifier = Modifier
-                    .size(150.dp)
-                    .clip(RoundedCornerShape(16.dp)),
-                contentScale = ContentScale.Crop
-            )
+            // Imagen principal más visible
+            Card(
+                modifier = Modifier.size(180.dp),
+                shape = RoundedCornerShape(16.dp)
+            ) {
+                Image(
+                    painter = painterResource(id = R.drawable.ic_beto_glucosa),
+                    contentDescription = "Beto Glucosa",
+                    modifier = Modifier.fillMaxSize(),
+                    contentScale = ContentScale.Crop
+                )
+            }
 
             Spacer(modifier = Modifier.height(24.dp))
 
+            // Título
             Text(
-               context.getString(R.string.TituloChequeoGlucosa),
+                context.getString(R.string.TituloChequeoGlucosa),
                 style = MaterialTheme.typography.headlineMedium,
                 textAlign = TextAlign.Center
             )
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            Text(
-                context.getString(R.string.TextoChequeoGlucosa),
-                style = MaterialTheme.typography.bodyLarge,
-                textAlign = TextAlign.Center
-            )
-
+            // Texto explicativo
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.primaryContainer
+                )
+            ) {
+                Text(
+                    context.getString(R.string.TextoChequeoGlucosa),
+                    style = MaterialTheme.typography.bodyLarge,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.padding(16.dp)
+                )
+            }
 
             Spacer(modifier = Modifier.height(32.dp))
 
-            Button(onClick = { navController.navigate("glucosa") }) {
+            // Botón principal
+            Button(
+                onClick = { navController.navigate("glucosa") },
+                modifier = Modifier.fillMaxWidth()
+            ) {
                 Text(text = context.getString(R.string.BotonUsarGlucometro))
             }
 
             Spacer(modifier = Modifier.height(8.dp))
 
-            TextButton(onClick = { navController.popBackStack() }) {
-                Text(text =context.getString(R.string.BotonVolver) )
+            // Botón volver
+            TextButton(
+                onClick = { navController.popBackStack() }
+            ) {
+                Text(text = context.getString(R.string.BotonVolver))
             }
         }
     }

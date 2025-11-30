@@ -91,7 +91,7 @@ fun ResultadoGlucosaScreen(navController: NavHostController, glucosaValue: Int) 
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Text(
-                        text = "Glucosa",
+                        text = context.getString(R.string.TituloGlucosa),
                         style = MaterialTheme.typography.bodyMedium
                     )
                     Spacer(modifier = Modifier.height(8.dp))
