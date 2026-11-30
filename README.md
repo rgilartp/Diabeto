@@ -15,6 +15,14 @@ Beto guía al usuario por tres lugares. Cada minijuego tiene una pantalla de inf
 | Hospital | **Controla la presión:** inflar el tensiómetro | Qué es la presión arterial y cuándo está baja, normal o muy alta |
 | Parque | **Muévete con Beto:** anotar goles | Por qué la actividad física ayuda a cuidarse |
 
+<p align="center">
+  <img src="docs/capturas/inicio.jpg" alt="Pantalla de inicio con Beto" width="150">
+  <img src="docs/capturas/plato_saludable.jpg" alt="Minijuego del plato saludable" width="150">
+  <img src="docs/capturas/glucosa.jpg" alt="Minijuego para chequear la glucosa" width="150">
+  <img src="docs/capturas/presion.jpg" alt="Minijuego para controlar la presión" width="150">
+  <img src="docs/capturas/movimiento.jpg" alt="Minijuego de movimiento" width="150">
+</p>
+
 Además:
 
 - Música y efectos de sonido, con un botón para silenciarlos.
